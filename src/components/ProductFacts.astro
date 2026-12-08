@@ -1,0 +1,16 @@
+---
+import { CodeXml, Monitor, Package } from '@lucide/astro';
+import type { Product } from '../data/products';
+import type { Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+
+interface Props { product: Product; locale: Locale }
+const { product, locale } = Astro.props;
+const t = messages[locale];
+---
+
+<ul class="product-facts">
+  <li><Monitor size={14} aria-hidden="true" /> {product.platform}</li>
+  <li><CodeXml size={14} aria-hidden="true" /> {product.distribution === 'free-open-source' ? t.openSource : t.openSourcePlan}</li>
+  <li><Package size={14} aria-hidden="true" /> {product.release?.version ?? t.releasePending}</li>
+</ul>

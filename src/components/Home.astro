@@ -1,0 +1,71 @@
+---
+import { CodeXml, Heart, Layers, MessageSquare, Star } from '@lucide/astro';
+import ProductArtwork from './ProductArtwork.astro';
+import ProductCard from './ProductCard.astro';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { brand } from '../config/brand';
+import { products } from '../data/products';
+import { type Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = messages[locale];
+const featured = products.find((product) => product.slug === brand.featuredProduct);
+const supportLinks = [
+  { label: t.star, url: featured?.githubUrl, icon: Star },
+  { label: t.feedback, url: brand.support.feedbackUrl, icon: MessageSquare },
+  { label: t.sponsors, url: brand.support.sponsorsUrl, icon: Heart },
+  { label: t.externalSupport, url: brand.support.externalUrl, icon: Heart },
+];
+---
+
+<SiteLayout {locale} path="/">
+  <section class="hero" aria-labelledby="studio-heading">
+    <div class="shell hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span></span>{t.studio}</p>
+        <h1 id="studio-heading">{t.headlineFirst}<br /><span>{t.headlineSecond}</span></h1>
+        <p class="hero-description">{t.intro}</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#products">{t.explore}</a>
+          <a class="button button-secondary" href={brand.githubUrl}><CodeXml size={18} aria-hidden="true" /> GitHub</a>
+        </div>
+      </div>
+      {featured && <div class="hero-artwork"><ProductArtwork product={featured} {locale} /></div>}
+    </div>
+  </section>
+
+  <section id="products" class="shell products-section" aria-labelledby="products-heading">
+    <div class="section-heading">
+      <p class="section-kicker">{t.products}</p>
+      <h2 id="products-heading">{t.productHeading}</h2>
+      <p>{t.productIntro}</p>
+    </div>
+    <div class="product-list">{products.map((product) => <ProductCard {product} {locale} />)}</div>
+  </section>
+
+  <div class="shell studio-section">
+    <section id="about" class="studio-panel" aria-labelledby="about-heading">
+      <span class="panel-icon"><Layers size={21} aria-hidden="true" /></span>
+      <p class="section-kicker">{t.about}</p>
+      <h2 id="about-heading">{t.aboutHeading}</h2>
+      <p>{t.aboutBody}</p>
+    </section>
+    <section id="support" class="studio-panel support-panel" aria-labelledby="support-heading">
+      <span class="panel-icon"><Heart size={21} aria-hidden="true" /></span>
+      <p class="section-kicker">{t.support}</p>
+      <h2 id="support-heading">{t.supportHeading}</h2>
+      <p>{t.supportBody}</p>
+      <div class="support-actions">
+        {supportLinks.map(({ label, url, icon: Icon }) => url && (
+          <a class="button button-secondary" href={url}><Icon size={16} aria-hidden="true" /> {label}</a>
+        ))}
+        <a class="button button-secondary" href={brand.githubUrl}>
+          <CodeXml size={16} aria-hidden="true" /> {t.siteSource}
+        </a>
+      </div>
+      {supportLinks.some(({ url }) => !url) && <p class="support-note">{t.supportPending}</p>}
+    </section>
+  </div>
+</SiteLayout>

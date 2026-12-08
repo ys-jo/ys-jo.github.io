@@ -1,0 +1,72 @@
+---
+import Home from '../components/Home.astro';
+import ProductActions from '../components/ProductActions.astro';
+import ProductArtwork from '../components/ProductArtwork.astro';
+import ProductFacts from '../components/ProductFacts.astro';
+import { products, type Product } from '../data/products';
+import { localizedPath, supportedLocales, type Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+import SiteLayout from '../layouts/SiteLayout.astro';
+
+type Props =
+  | { page: 'home'; locale: Locale; path: '/' }
+  | { page: 'privacy' | 'license'; locale: Locale; path: string }
+  | { page: 'product'; locale: Locale; path: string; product: Product };
+
+export function getStaticPaths() {
+  return supportedLocales.flatMap((locale) => {
+    const pages: Props[] = [
+      { page: 'home', locale, path: '/' },
+      { page: 'privacy', locale, path: '/privacy/' },
+      { page: 'license', locale, path: '/license/' },
+      ...products.map((product) => ({
+        page: 'product' as const,
+        locale,
+        path: `/products/${product.slug}/`,
+        product,
+      })),
+    ];
+    return pages.map((props) => ({
+      params: { path: localizedPath(locale, props.path).slice(1, -1) || undefined },
+      props,
+    }));
+  });
+}
+
+const props = Astro.props;
+const { locale, path } = props;
+const t = messages[locale];
+---
+
+{props.page === 'home' ? <Home {locale} /> : props.page === 'product' ? (
+  <SiteLayout {locale} {path} title={props.product.name} description={props.product.copy[locale].description}>
+    <section class="shell detail-page">
+      <a class="back-link" href={`${localizedPath(locale)}#products`}>{t.backToProducts}</a>
+      <div class="detail-title">
+        <img src={props.product.logo} alt="" width="52" height="52" />
+        <div>
+          {props.product.status === 'development' && <p class="product-status"><span></span>{t.development}</p>}
+          <h1>{props.product.name}</h1>
+        </div>
+      </div>
+      <p class="detail-tagline">{props.product.copy[locale].tagline}</p>
+      <p class="detail-description">{props.product.copy[locale].description}</p>
+      <ProductFacts product={props.product} {locale} />
+      <div class="product-actions"><ProductActions product={props.product} {locale} /></div>
+      {!props.product.release && !props.product.githubUrl && <p class="support-note">{t.productStatus}</p>}
+      <div class="detail-artwork"><ProductArtwork product={props.product} {locale} /></div>
+    </section>
+  </SiteLayout>
+) : (
+  <SiteLayout {locale} {path} title={t[props.page]}
+    description={props.page === 'privacy' ? t.privacyBody : t.licenseBody}>
+    <article class="shell text-page">
+      <h1>{t[props.page]}</h1>
+      {props.page === 'privacy' ? (
+        <><p>{t.privacyBody}</p><p>{t.externalPrivacy}</p></>
+      ) : (
+        <><p>{t.licenseBody}</p><p>{t.siteLicense}</p></>
+      )}
+    </article>
+  </SiteLayout>
+)}

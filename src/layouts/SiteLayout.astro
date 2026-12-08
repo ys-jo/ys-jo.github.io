@@ -1,0 +1,52 @@
+---
+import Footer from '../components/Footer.astro';
+import Header from '../components/Header.astro';
+import { brand } from '../config/brand';
+import { defaultLocale, localizedPath, supportedLocales, type Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+import '../styles/global.css';
+
+interface Props {
+  locale: Locale;
+  path: string;
+  title?: string;
+  description?: string;
+  noIndex?: boolean;
+}
+
+const { locale, path, title, description = messages[locale].intro, noIndex = false } = Astro.props;
+const pageTitle = title ? `${title} | ${brand.name}` : `${brand.name} — ${messages[locale].studio}`;
+const canonical = new URL(localizedPath(locale, path), brand.siteUrl);
+---
+
+<!doctype html>
+<html lang={locale} data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{pageTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="icon" type="image/svg+xml" href={brand.logo} />
+    {noIndex ? <meta name="robots" content="noindex" /> : (
+      <>
+        <link rel="canonical" href={canonical} />
+        {supportedLocales.map((option) => (
+          <link rel="alternate" hreflang={option} href={new URL(localizedPath(option, path), brand.siteUrl)} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={new URL(localizedPath(defaultLocale, path), brand.siteUrl)} />
+      </>
+    )}
+    <script is:inline>
+      document.documentElement.dataset.js = 'true';
+      try {
+        if (localStorage.getItem('studio-theme') === 'light') document.documentElement.dataset.theme = 'light';
+      } catch { /* Use the default theme when storage is unavailable. */ }
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{messages[locale].skip}</a>
+    <Header {locale} {path} />
+    <main id="main" tabindex="-1"><slot /></main>
+    <Footer {locale} {path} />
+  </body>
+</html>

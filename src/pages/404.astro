@@ -1,0 +1,13 @@
+---
+import SiteLayout from '../layouts/SiteLayout.astro';
+import { defaultLocale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+const t = messages[defaultLocale];
+---
+
+<SiteLayout locale={defaultLocale} path="/" title={t.notFound} noIndex>
+  <section class="shell text-page">
+    <h1>{t.notFound}</h1>
+    <a class="button button-primary" href="/">{t.home}</a>
+  </section>
+</SiteLayout>

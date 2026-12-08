@@ -1,0 +1,33 @@
+---
+import ProductActions from './ProductActions.astro';
+import ProductArtwork from './ProductArtwork.astro';
+import ProductFacts from './ProductFacts.astro';
+import type { Product } from '../data/products';
+import { localizedPath, type Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+
+interface Props { product: Product; locale: Locale }
+const { product, locale } = Astro.props;
+const t = messages[locale];
+---
+
+<article class="product-card" style={`--product-accent: ${product.color}`}>
+  {(product.image || product.preview) && (
+    <div class="card-artwork"><ProductArtwork {product} {locale} compact /></div>
+  )}
+  <div class="card-content">
+    <div class="product-identity">
+      <img src={product.logo} alt="" width="46" height="46" loading="lazy" />
+      <div>
+        {product.status === 'development' && <p class="product-status"><span></span>{t.development}</p>}
+        <h3>{product.name}</h3>
+      </div>
+    </div>
+    <p class="product-description">{product.copy[locale].description}</p>
+    <ProductFacts {product} {locale} />
+    <div class="product-actions">
+      <a class="button button-primary" href={localizedPath(locale, `/products/${product.slug}/`)}>{t.productDetails}</a>
+      <ProductActions {product} {locale} />
+    </div>
+  </div>
+</article>

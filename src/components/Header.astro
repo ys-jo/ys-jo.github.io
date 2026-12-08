@@ -1,0 +1,94 @@
+---
+import { ChevronDown, CodeXml, Globe, Menu, Moon, Sun } from '@lucide/astro';
+import { brand } from '../config/brand';
+import { localizedPath, locales, supportedLocales, type Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+
+interface Props { locale: Locale; path: string }
+const { locale, path } = Astro.props;
+const t = messages[locale];
+const home = localizedPath(locale);
+const links = [
+  { hash: 'products', label: t.products },
+  { hash: 'about', label: t.about },
+  { hash: 'support', label: t.support },
+];
+---
+
+<header class="site-header">
+  <div class="shell header-inner">
+    <a class="brand" href={home}>
+      <img src={brand.logo} alt="" width="32" height="32" />
+      <span>{brand.name}</span>
+    </a>
+    <nav id="primary-navigation" class="header-nav" aria-label={t.navigation}>
+      {links.map(({ hash, label }) => <a href={`${home}#${hash}`}>{label}</a>)}
+      <a href={brand.githubUrl}><CodeXml size={15} aria-hidden="true" /> GitHub</a>
+    </nav>
+    <div class="header-controls">
+      <details class="language-picker">
+        <summary aria-label={`${t.language} · ${locales[locale]}`}>
+          <Globe size={16} aria-hidden="true" />
+          <span>{locale.toUpperCase()}</span>
+          <ChevronDown size={13} aria-hidden="true" />
+        </summary>
+        <ul>
+          {supportedLocales.map((option) => (
+            <li><a href={localizedPath(option, path)} hreflang={option} lang={option}
+              aria-current={locale === option ? 'page' : undefined}>{locales[option]}</a></li>
+          ))}
+        </ul>
+      </details>
+      <button type="button" class="icon-button theme-toggle" aria-label={t.theme} aria-pressed="false">
+        <Sun class="sun-icon" size={17} aria-hidden="true" />
+        <Moon class="moon-icon" size={17} aria-hidden="true" />
+      </button>
+      <button type="button" class="icon-button menu-toggle" aria-label={t.menu}
+        aria-controls="primary-navigation" aria-expanded="false"><Menu size={20} aria-hidden="true" /></button>
+    </div>
+  </div>
+</header>
+
+<script>
+  const root = document.documentElement;
+  const themeToggle = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  if (themeToggle) {
+    themeToggle.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
+    themeToggle.addEventListener('click', () => {
+      const theme = root.dataset.theme === 'light' ? 'dark' : 'light';
+      root.dataset.theme = theme;
+      themeToggle.setAttribute('aria-pressed', String(theme === 'light'));
+      try { localStorage.setItem('studio-theme', theme); } catch { /* Theme still applies. */ }
+    });
+  }
+
+  const menu = document.querySelector<HTMLButtonElement>('.menu-toggle');
+  const nav = document.querySelector<HTMLElement>('#primary-navigation');
+  const picker = document.querySelector<HTMLDetailsElement>('.language-picker');
+
+  menu?.addEventListener('click', () => {
+    const open = menu.getAttribute('aria-expanded') !== 'true';
+    menu.setAttribute('aria-expanded', String(open));
+    nav?.toggleAttribute('data-open', open);
+    picker?.removeAttribute('open');
+  });
+  nav?.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element) || !event.target.closest('a')) return;
+    menu?.setAttribute('aria-expanded', 'false');
+    nav.removeAttribute('data-open');
+  });
+  document.addEventListener('click', (event) => {
+    if (event.target instanceof Node && !picker?.contains(event.target)) picker?.removeAttribute('open');
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    if (picker?.open) {
+      picker.open = false;
+      picker.querySelector('summary')?.focus();
+    } else if (nav?.hasAttribute('data-open')) {
+      nav.removeAttribute('data-open');
+      menu?.setAttribute('aria-expanded', 'false');
+      if (menu?.offsetWidth) menu.focus();
+    }
+  });
+</script>

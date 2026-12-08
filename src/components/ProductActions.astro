@@ -1,0 +1,21 @@
+---
+import { CodeXml, Download } from '@lucide/astro';
+import type { Product } from '../data/products';
+import type { Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+
+interface Props { product: Product; locale: Locale }
+const { product, locale } = Astro.props;
+const t = messages[locale];
+---
+
+{product.githubUrl ? (
+  <a class="button button-secondary" href={product.githubUrl}><CodeXml size={16} aria-hidden="true" /> GitHub</a>
+) : (
+  <span class="product-pending"><CodeXml size={15} aria-hidden="true" /> {t.githubPending}</span>
+)}
+{product.release?.downloadUrl ? (
+  <a class="button button-secondary" href={product.release.downloadUrl}><Download size={16} aria-hidden="true" /> {t.download}</a>
+) : (
+  <span class="product-pending"><Download size={15} aria-hidden="true" /> {t.downloadPending}</span>
+)}

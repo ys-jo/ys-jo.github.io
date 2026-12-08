@@ -1,0 +1,57 @@
+---
+import { Activity, Bot, ChevronsUpDown, CodeXml, Sparkles, Terminal } from '@lucide/astro';
+import type { Product } from '../data/products';
+import type { Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+
+interface Props { product: Product; locale: Locale; compact?: boolean }
+const { product, locale, compact = false } = Astro.props;
+const t = messages[locale];
+const services = [
+  { name: 'Codex', remaining: 82, color: '#ad94ff', icon: CodeXml },
+  { name: 'Claude Code', remaining: 64, color: '#f6aa7e', icon: Terminal },
+  { name: 'Gemini', remaining: 47, color: '#83b7ff', icon: Sparkles },
+];
+---
+
+<figure class:list={['overlay-preview', { 'overlay-preview--compact': compact }]}
+  aria-label={t.previewCaption} style={`--product-accent: ${product.color}`}>
+  <div class="preview-frame" aria-hidden="true">
+    <div class="preview-titlebar">
+      <div class="preview-title"><img src={product.logo} alt="" width="22" height="22" /> {product.name}</div>
+      <span class="preview-label">{t.designPreview}</span>
+      <span class="window-controls"><span></span><span></span><span></span></span>
+    </div>
+    <div class="preview-stage">
+      <div class="preview-editor">
+        <div class="editor-tab"><CodeXml size={13} /> workspace.ts</div>
+        <div class="editor-body">
+          <p><span>01</span><i>import</i> <b>{'{ workspace }'}</b> <i>from</i> <em>'./studio'</em>;</p>
+          <p><span>02</span></p>
+          <p><span>03</span><i>const</i> session = workspace.<strong>open</strong>();</p>
+          <p><span>04</span>session.<strong>focus</strong>(<em>'current-task'</em>);</p>
+          <p><span>05</span></p>
+          <p><span>06</span><small>// Back to work</small></p>
+          <p><span>07</span><i>await</i> session.<strong>ready</strong>();</p>
+        </div>
+      </div>
+      <div class="preview-widget">
+        <div class="widget-top">
+          <div class="widget-heading"><Activity size={16} /> {t.usageOverview}</div>
+          <span>{t.sampleUsage}</span>
+        </div>
+        <div class="widget-services">
+          {services.map(({ name, remaining, color, icon: Icon }) => (
+            <div class="widget-row" style={`--service-color:${color};--remaining:${remaining}%`}>
+              <span class="service-icon"><Icon size={15} stroke-width={1.8} /></span>
+              <div class="service-usage"><span>{name}</span><span class="service-track"></span></div>
+              <span class="service-value">{remaining}%</span>
+            </div>
+          ))}
+        </div>
+        <div class="widget-bottom"><Bot size={15} /> Quick Chat <ChevronsUpDown size={13} /></div>
+      </div>
+    </div>
+  </div>
+  {!compact && <figcaption>{t.previewCaption}</figcaption>}
+</figure>
