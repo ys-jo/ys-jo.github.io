@@ -1,7 +1,7 @@
 ---
 import { Activity, CodeXml, FileText, Layers, Link, MessageSquare, Paperclip } from '@lucide/astro';
 import type { Product } from '../data/products';
-import { aiOverlay, localizedFeatures, marketingAsset } from '../data/ai-overlay';
+import { aiOverlay, aiOverlayGuidePath, localizedFeatures, marketingAsset } from '../data/ai-overlay';
 import { overlayCopy } from '../data/ai-overlay/copy';
 import { localizedPath, type Locale } from '../i18n/locales';
 import { messages } from '../i18n/messages';
@@ -29,15 +29,17 @@ const gallery = [
   { title: t.screenConnection, alt: t.screenConnection, still: 'connection-center' },
   { title: t.screenSettings, alt: t.screenSettings, still: 'settings-design' },
   { title: t.screenAnswer, alt: t.screenAnswer, still: 'answer-markdown' },
+  { title: t.multiChatRecording, alt: t.screenMultiChat, still: 'multi-ai-chat', gif: 'multi-ai-chat' },
 ].map(({ title, alt, still, gif }) => ({
   title, alt, still: marketingAsset(`screenshots/${still}.png`), gif: gif && marketingAsset(`demos/${gif}.gif`),
 })).filter(({ still, gif }) => still || gif);
 const baselineDate = aiOverlay.baselineDate && new Intl.DateTimeFormat(locale, {
   dateStyle: 'medium', timeZone: 'UTC',
 }).format(new Date(aiOverlay.baselineDate + 'T00:00:00Z'));
+const guideUrl = localizedPath(locale, aiOverlayGuidePath);
 ---
 
-<SiteLayout {locale} {path} title={product.name} description={product.copy[locale].description}>
+<SiteLayout {locale} {path} title={product.name} description={product.copy[locale].description} socialImage="ai-overlay">
   <div class="overlay-product">
     <section class="overlay-hero">
       <div class="shell">
@@ -53,6 +55,7 @@ const baselineDate = aiOverlay.baselineDate && new Intl.DateTimeFormat(locale, {
             <ProductFacts {product} {locale} />
             <div class="product-actions">
               <a class="button overlay-primary" href="#demo">{t.demo}</a>
+              <a class="button button-secondary" href={guideUrl}>{t.guide}</a>
               {gallery.length > 0 && <a class="button button-secondary" href="#screenshots">{t.gallery}</a>}
             </div>
           </div>
@@ -120,6 +123,10 @@ const baselineDate = aiOverlay.baselineDate && new Intl.DateTimeFormat(locale, {
           <h2 id="setup-heading">{t.setup}</h2>
           <p>{t.requirements}</p>
           <ol><li>{t.installation}</li><li>{t.connection}</li></ol>
+          <div class="product-actions">
+            <a class="button overlay-primary" href={guideUrl}>{t.guide}</a>
+            <a class="button button-secondary" href={`${guideUrl}#faq`}>FAQ</a>
+          </div>
           <div class="product-actions"><ProductActions {product} {locale} /></div>
           {!product.release?.downloadUrl && <p class="support-note">{t.releaseStatus}</p>}
         </section>

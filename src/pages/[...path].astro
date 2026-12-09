@@ -1,10 +1,12 @@
 ---
 import Home from '../components/Home.astro';
 import AIOverlayPage from '../components/AIOverlayPage.astro';
+import AIOverlayGuide from '../components/AIOverlayGuide.astro';
 import ProductActions from '../components/ProductActions.astro';
 import ProductArtwork from '../components/ProductArtwork.astro';
 import ProductFacts from '../components/ProductFacts.astro';
 import { products, type Product } from '../data/products';
+import { aiOverlayGuidePath } from '../data/ai-overlay';
 import { localizedPath, supportedLocales, type Locale } from '../i18n/locales';
 import { messages } from '../i18n/messages';
 import SiteLayout from '../layouts/SiteLayout.astro';
@@ -12,6 +14,7 @@ import SiteLayout from '../layouts/SiteLayout.astro';
 type Props =
   | { page: 'home'; locale: Locale; path: '/' }
   | { page: 'privacy' | 'license'; locale: Locale; path: string }
+  | { page: 'ai-overlay-guide'; locale: Locale; path: string }
   | { page: 'product'; locale: Locale; path: string; product: Product };
 
 export function getStaticPaths() {
@@ -20,6 +23,7 @@ export function getStaticPaths() {
       { page: 'home', locale, path: '/' },
       { page: 'privacy', locale, path: '/privacy/' },
       { page: 'license', locale, path: '/license/' },
+      { page: 'ai-overlay-guide', locale, path: aiOverlayGuidePath },
       ...products.map((product) => ({
         page: 'product' as const,
         locale,
@@ -39,7 +43,7 @@ const { locale, path } = props;
 const t = messages[locale];
 ---
 
-{props.page === 'home' ? <Home {locale} /> : props.page === 'product' ? (
+{props.page === 'home' ? <Home {locale} /> : props.page === 'ai-overlay-guide' ? <AIOverlayGuide {locale} {path} /> : props.page === 'product' ? (
   props.product.slug === 'ai-overlay' ? <AIOverlayPage product={props.product} {locale} {path} /> :
   <SiteLayout {locale} {path} title={props.product.name} description={props.product.copy[locale].description}>
     <section class="shell detail-page">

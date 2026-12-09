@@ -2,6 +2,8 @@ import marketing from './marketing.json';
 import type { Locale } from '../../i18n/locales';
 
 export const aiOverlay = marketing;
+export const aiOverlayPath = '/products/ai-overlay/';
+export const aiOverlayGuidePath = `${aiOverlayPath}guide/`;
 
 interface Dimensions { width: number; height: number }
 
@@ -23,7 +25,8 @@ const englishFeatures: Record<string, [string, string]> = {
   connection_center: ['Connection Center', 'Check CLI installation and sign-in, test each connection, and find manual setup or Codex device sign-in.'],
   appearance: ['Themes and settings', 'Choose from six overlay themes and four Quick Chat layouts. Adjust size, opacity and console colors.'],
   marketing_demo: ['Desktop demo mode', 'Run the Windows UI with synthetic quotas, models, replies and account states. The capture tools use the same demo mode.'],
-  multi_ai_chat: ['Multi AI Chat', 'Send the same question to multiple providers and compare replies.'],
+  multi_ai_chat: ['Multi AI Chat', 'In the development build, send one question to multiple providers and compare their replies side by side. Each response streams independently and can be stopped on its own.'],
+  multi_ai_chat_controls_and_synthesis: ['Multi AI Chat controls and synthesis', 'Set the model and reasoning effort per service, retry or ask follow-up questions, and choose when to combine replies.'],
   global_quick_launcher: ['Global Quick Launcher', 'Open frequently used tools with a system-wide Windows shortcut.'],
   prompt_library: ['Prompt Library and Clipboard AI Assistant', 'Reuse prompt templates and preview clipboard content before sending it.'],
   usage_analytics: ['AI Usage Analytics', 'Aggregate quota observations and in-app requests separately, with local data management.'],
