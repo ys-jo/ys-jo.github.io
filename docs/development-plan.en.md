@@ -4,13 +4,13 @@
 
 ## Current status
 
-Visitors can browse the LayerWorks home and AI Overlay product page in English or Korean. The product page shows screenshots from the Windows app, a short setup guide, and what’s planned for the app. The browser demo lets visitors switch between six overlay themes and four Quick Chat themes. The product documentation uses `v0.7.2` as its reference version.
+Visitors can browse the LayerWorks home, AI Overlay product page, and setup guide and FAQ in English or Korean. The product page shows screenshots from the Windows app and what’s planned for the app. The browser demo lets visitors switch between six overlay themes and four Quick Chat themes. The product documentation uses `v0.7.2` as its reference version.
 
-## Next work · Phase 4
+## What remains before launch
 
-1. **Write the user guide and FAQ.** Expand the setup summary into steps for launching the app, checking the CLI connection, and fixing common problems. Provide the instructions in English and Korean so readers can follow along as they install.
-2. **Connect the site to public releases.** Once the AI Overlay repository and its releases are public, fetch the latest version, release date, download files, release notes, and star count from GitHub when the site builds. If the request fails, show verified information already on hand or link to the official Releases page. Show when a public release is still pending. Use an API token only during the build if one is needed.
-3. **Add feedback and sponsorship links.** Link to the official feedback channel, GitHub Sponsors, and any external sponsorship pages once their addresses are verified.
+1. **Connect the site to public releases.** Once the AI Overlay repository and its releases are public, fetch the latest version, release date, downloads, release notes, and GitHub star count at build time. If the request fails, show verified information already on hand or link to the official Releases page. Use an API token only during the build if one is needed.
+2. **Check the guide against the release package.** Download the public package and follow the instructions through installation, first launch, and CLI setup. Add official feedback and sponsorship links once their addresses are verified.
+3. **Get approval to publish the site.** The studio home and product page can go live before the app release. After approval, run the manual workflow and check the English and Korean pages and download status at the public URL. [Deployment guide](deployment.en.md)
 
 ## Roadmap
 
@@ -19,8 +19,8 @@ Visitors can browse the LayerWorks home and AI Overlay product page in English o
 | 1. Site foundation | Complete | Migrate from Jekyll to Astro. Add brand and product settings and localized routes |
 | 2. Studio home | Complete | Product card, studio and support sections, shared navigation and footer, theme switch |
 | 3. AI Overlay page | Complete | Native captures, features and roadmap, interactive demo, and product asset sync |
-| 4. Guides and public releases | Next | Installation and connection guide, FAQ, release integration, feedback and sponsorship links |
-| 5. Deployment preparation | Planned | Open Graph, sitemap, robots.txt, accessibility and image review, GitHub Actions build and manual Pages deployment, rollback steps |
+| 4. Guides and public releases | In progress | Guides and FAQ complete in both languages. Release integration and feedback and sponsorship links await public URLs |
+| 5. Deployment preparation | Configured | Open Graph, sitemap, robots.txt, GitHub Actions build and manual Pages deployment, rollback steps |
 | 6. Pre-launch review | Planned | Refresh release captures, check localized pages and downloads, and deploy after user approval |
 
 If selling software becomes one of the site’s main purposes, review where to host payments and other transactions.
@@ -31,6 +31,7 @@ If selling software becomes one of the site’s main purposes, review where to h
 | --- | --- | --- |
 | `/` | `/ko/` | Studio home, products, and support |
 | `/products/ai-overlay/` | `/ko/products/ai-overlay/` | AI Overlay product page |
+| `/products/ai-overlay/guide/` | `/ko/products/ai-overlay/guide/` | Setup guide and FAQ |
 | `/privacy/` | `/ko/privacy/` | Privacy information |
 | `/license/` | `/ko/license/` | License information |
 
@@ -46,5 +47,6 @@ If selling software becomes one of the site’s main purposes, review where to h
 | 2026-12-08 | Studio home | Type checked 17 files. Verified nine static pages and 179 local references. Tested language switching, theme, menu, and product navigation in desktop Chrome and at 400px |
 | 2026-12-09 | AI Overlay | Matched 16 features and 30 assets to the `v0.7.2` source materials. Type checked 22 files. Verified nine static pages, 235 local references, and 10 themes |
 | 2026-12-09 | Browser demo | Tested Terminal and Developer Console, independent palettes, the quota warning, and sample reply replay in desktop Chrome. Checked light and dark contrast, two-column overlay layout, and opening and closing Quick Chat at 400px |
+| 2026-12-09 | Guides and launch preparation | Tested language switching, light and dark modes, and FAQ navigation in desktop Chrome. Checked the contents and CLI examples at 400px. Type checked 26 files and verified 11 static pages, 341 local references, 10 sitemap entries, and two social images. Checked the manual deployment conditions locally |
 
 Once the public repository, download, and sponsorship URLs are available, open each one to check that it reaches the intended page or file.

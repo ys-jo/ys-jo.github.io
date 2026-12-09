@@ -17,6 +17,7 @@ npm run dev
 | --- | --- | --- |
 | LayerWorks 홈 | [홈 열기](http://localhost:4321/ko/) | [Open home](http://localhost:4321/) |
 | AI Overlay | [제품 보기](http://localhost:4321/ko/products/ai-overlay/) | [View product](http://localhost:4321/products/ai-overlay/) |
+| AI Overlay 가이드 | [가이드와 FAQ](http://localhost:4321/ko/products/ai-overlay/guide/) | [Guide and FAQ](http://localhost:4321/products/ai-overlay/guide/) |
 
 ## 자주 쓰는 명령
 
@@ -41,4 +42,5 @@ npm run dev
 
 - [개발 계획과 다음 작업](docs/development-plan.md)
 - [AI Overlay 자료 동기화](docs/ai-overlay-sync.md)
+- [GitHub Pages 배포](docs/deployment.md)
 - [저장소 작업 지침](AGENTS.md)

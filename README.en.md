@@ -17,6 +17,7 @@ npm run dev
 | --- | --- | --- |
 | LayerWorks home | [Open home](http://localhost:4321/) | [홈 열기](http://localhost:4321/ko/) |
 | AI Overlay | [View product](http://localhost:4321/products/ai-overlay/) | [제품 보기](http://localhost:4321/ko/products/ai-overlay/) |
+| AI Overlay guide | [Guide and FAQ](http://localhost:4321/products/ai-overlay/guide/) | [가이드와 FAQ](http://localhost:4321/ko/products/ai-overlay/guide/) |
 
 ## Common commands
 
@@ -41,4 +42,5 @@ To add a product, create an entry with a unique `slug`, Korean and English descr
 
 - [Development plan and next steps](docs/development-plan.en.md)
 - [Syncing AI Overlay assets](docs/ai-overlay-sync.en.md)
+- [Deploying to GitHub Pages](docs/deployment.en.md)
 - [Repository instructions](AGENTS.en.md)
