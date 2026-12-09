@@ -42,8 +42,8 @@ AI Overlay의 화면이나 기능이 바뀌면 이 절차에 따라 홈페이지
 | --- | --- |
 | 영어 소개 | [제품 문구](../src/data/ai-overlay/copy.ts) |
 | 영어 기능 설명 | 기능 ID에 맞춰 번역을 추가하세요. 번역이 준비되기 전에는 한국어 원문을 보여 줍니다. [기능 번역](../src/data/ai-overlay/index.ts) |
-| 대표 화면과 갤러리 | 보여 줄 화면을 고릅니다. 파일이 빠진 화면은 이미지와 링크가 숨겨집니다. [대표 캡처](../src/components/OverlayArtwork.astro) · [제품 페이지](../src/components/AIOverlayPage.astro) |
+| 대표 화면과 갤러리 | 제품 페이지에서 보여 줄 화면을 고릅니다. 영어 캡처가 있으면 이미지 목록에 연결하세요. 없으면 기본 캡처를 보여 줍니다. [캡처 연결](../src/data/ai-overlay/index.ts) · [제품 페이지](../src/components/AIOverlayPage.astro) |
 | 테마와 Qt 위젯 배치 | 새 앱 화면과 브라우저 데모를 나란히 확인하세요. [데모 컴포넌트](../src/components/OverlayDemo.astro) · [데모 스타일](../src/styles/overlay-demo.css) |
 | 공개 저장소와 다운로드 링크 | 주소가 공개됐는지 확인한 뒤 추가하세요. [제품 목록](../src/data/products.ts) |
 
-동기화하면 문서 기준 버전과 현재 소스 버전이 갱신됩니다. 사용자에게 제공하는 다운로드 버전은 제품 목록의 릴리스 항목에서 관리합니다.
+동기화하면 문서 기준 버전과 현재 소스 버전이 갱신됩니다. 기능 목록에서 기준이 `post-`로 시작하는 항목은 개발판 미리 보기에 표시됩니다. 사용자에게 제공하는 다운로드 버전은 제품 목록의 릴리스 항목에서 관리합니다.

@@ -48,5 +48,6 @@ If selling software becomes one of the site’s main purposes, review where to h
 | 2026-12-09 | AI Overlay | Matched 16 features and 30 assets to the `v0.7.2` source materials. Type checked 22 files. Verified nine static pages, 235 local references, and 10 themes |
 | 2026-12-09 | Browser demo | Tested Terminal and Developer Console, independent palettes, the quota warning, and sample reply replay in desktop Chrome. Checked light and dark contrast, two-column overlay layout, and opening and closing Quick Chat at 400px |
 | 2026-12-09 | Guides and launch preparation | Tested language switching, light and dark modes, and FAQ navigation in desktop Chrome. Checked the contents and CLI examples at 400px. Type checked 26 files and verified 11 static pages, 341 local references, 10 sitemap entries, and two social images. Checked the manual deployment conditions locally |
+| 2026-12-10 | AI Overlay development preview | Matched 20 feature entries and 43 assets to product commit `44723ea`. Checked light and dark modes and Quick Chat options in desktop Chrome and at 400px. Type checked 26 files and verified 11 static pages and 361 local references |
 
 Once the public repository, download, and sponsorship URLs are available, open each one to check that it reaches the intended page or file.

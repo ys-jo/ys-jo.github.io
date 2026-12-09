@@ -1,7 +1,7 @@
 ---
-import { Activity, CodeXml, FileText, Layers, Link, MessageSquare, Paperclip } from '@lucide/astro';
+import { Activity, CodeXml, FileText, Languages, Layers, Link, MessageSquare, Paperclip, Type } from '@lucide/astro';
 import type { Product } from '../data/products';
-import { aiOverlay, aiOverlayGuidePath, localizedFeatures, marketingAsset } from '../data/ai-overlay';
+import { aiOverlay, aiOverlayGuidePath, localizedFeatures, marketingAsset, marketingScreenshot } from '../data/ai-overlay';
 import { overlayCopy } from '../data/ai-overlay/copy';
 import { localizedPath, type Locale } from '../i18n/locales';
 import { messages } from '../i18n/messages';
@@ -16,22 +16,31 @@ const { product, locale, path } = Astro.props;
 const t = overlayCopy[locale];
 const common = messages[locale];
 const features = localizedFeatures(locale);
-const shipped = features.filter((feature) => feature.status === 'implemented');
+const implemented = features.filter((feature) => feature.status === 'implemented');
+const isDevelopment = (feature: (typeof implemented)[number]) => feature.verification_baseline?.startsWith('post-');
+const featureSections = [
+  { id: 'features', title: t.available, intro: t.featuresIntro, items: implemented.filter((feature) => !isDevelopment(feature)) },
+  { id: 'development', title: t.development, intro: t.developmentIntro(aiOverlay.baseRelease), items: implemented.filter(isDevelopment) },
+];
 const planned = features.filter((feature) => feature.status === 'planned');
 const featureIcons: Record<string, typeof Activity> = {
   usage_overlay: Activity, quick_chat: MessageSquare, model_catalog: Layers, answer_view: FileText,
   attachments: Paperclip, connection_center: Link, appearance: Layers,
+  interface_language: Languages, interface_font: Type, quick_chat_animation: Activity, multi_ai_chat: MessageSquare,
 };
 const gallery = [
   { title: t.overlayRecording, alt: t.screenOverlay, still: 'overlay-classic', gif: 'overlay-themes' },
   { title: t.chatRecording, alt: t.screenChat, still: 'quick-chat-bubble-chat', gif: 'quick-chat-streaming' },
+  { title: t.screenOptions, alt: t.screenOptions, still: 'quick-chat-options' },
+  { title: t.screenModelRecovery, alt: t.screenModelRecovery, still: 'chat-model-recovery' },
   { title: t.attachmentRecording, alt: t.screenAttachments, still: 'chat-attachments', gif: 'quick-chat-attachments' },
   { title: t.screenConnection, alt: t.screenConnection, still: 'connection-center' },
-  { title: t.screenSettings, alt: t.screenSettings, still: 'settings-design' },
+  { title: t.screenSettings, alt: t.screenSettings, still: 'settings-display' },
+  { title: t.animationRecording, alt: t.screenAnimation, still: 'settings-animation', gif: 'quick-chat-animation' },
   { title: t.screenAnswer, alt: t.screenAnswer, still: 'answer-markdown' },
   { title: t.multiChatRecording, alt: t.screenMultiChat, still: 'multi-ai-chat', gif: 'multi-ai-chat' },
 ].map(({ title, alt, still, gif }) => ({
-  title, alt, still: marketingAsset(`screenshots/${still}.png`), gif: gif && marketingAsset(`demos/${gif}.gif`),
+  title, alt, still: marketingScreenshot(still, locale), gif: gif && marketingAsset(`demos/${gif}.gif`),
 })).filter(({ still, gif }) => still || gif);
 const baselineDate = aiOverlay.baselineDate && new Intl.DateTimeFormat(locale, {
   dateStyle: 'medium', timeZone: 'UTC',
@@ -65,27 +74,26 @@ const guideUrl = localizedPath(locale, aiOverlayGuidePath);
     </section>
 
     <div class="shell overlay-content">
-      <section id="features" class="overlay-section" aria-labelledby="features-heading">
-        <div class="section-heading">
-          <p class="section-kicker">{t.features}</p>
-          <h2 id="features-heading">{t.available}</h2>
-          <p>{t.featuresIntro}</p>
-        </div>
-        <ul class="overlay-features">
-          {shipped.map((feature) => {
-            const Icon = featureIcons[feature.id] ?? CodeXml;
-            return (
-              <li lang={feature.language}>
-                <Icon size={20} aria-hidden="true" />
-                <h3>{feature.name}</h3>
-                <p>{feature.summary}</p>
-                {feature.verification_baseline?.startsWith('post-') &&
-                  <span class="feature-baseline" lang={locale}>{t.postRelease} · {feature.verification_baseline.slice(5)}</span>}
-              </li>
-            );
-          })}
-        </ul>
-      </section>
+      {featureSections.filter(({ items }) => items.length > 0).map(({ id, title, intro, items }) => (
+        <section {id} class="overlay-section" aria-labelledby={`${id}-heading`}>
+          <div class="section-heading">
+            <h2 id={`${id}-heading`}>{title}</h2>
+            <p>{intro}</p>
+          </div>
+          <ul class="overlay-features">
+            {items.map((feature) => {
+              const Icon = featureIcons[feature.id] ?? CodeXml;
+              return (
+                <li lang={feature.language}>
+                  <Icon size={20} aria-hidden="true" />
+                  <h3>{feature.name}</h3>
+                  <p>{feature.summary}</p>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
 
       <section id="demo" class="overlay-section" aria-labelledby="demo-heading">
         <div class="section-heading">
@@ -136,6 +144,9 @@ const guideUrl = localizedPath(locale, aiOverlayGuidePath);
           {baselineDate && aiOverlay.baselineDate && <time datetime={aiOverlay.baselineDate}>{baselineDate}</time>}
           {aiOverlay.appVersion !== aiOverlay.baseRelease && <p>{t.currentBuild} · {aiOverlay.appVersion}</p>}
           {aiOverlay.baseRelease === 'v0.7.2' && <><h3>{t.latestNotes}</h3><p>{t.notes}</p></>}
+          {aiOverlay.baseRelease === 'v0.7.2' && implemented.some(isDevelopment) && (
+            <><h3>{t.development}</h3><p>{t.developmentNotes}</p></>
+          )}
         </section>
       </div>
 

@@ -1,6 +1,6 @@
 ---
-import { LockKeyhole, RotateCcw, X } from '@lucide/astro';
-import { aiOverlay, marketingAsset } from '../data/ai-overlay';
+import { LockKeyhole, Minus, RotateCcw, X } from '@lucide/astro';
+import { aiOverlay, marketingAsset, marketingScreenshot } from '../data/ai-overlay';
 import { overlayCopy } from '../data/ai-overlay/copy';
 import type { Locale } from '../i18n/locales';
 import '../styles/overlay-demo.css';
@@ -18,7 +18,7 @@ const showReset = (seconds: number) => `${Math.floor(seconds / 3600)}h ${String(
 const slug = (name: string) => name.toLowerCase().replaceAll(' ', '-');
 const nativeCaptures = Object.fromEntries(overlayThemes.map((name) => [name, marketingAsset(`screenshots/overlay-${slug(name)}.png`)?.src]));
 const nativeWidths = Object.fromEntries(overlayThemes.map((name) => [name, marketingAsset(`screenshots/overlay-${slug(name)}.png`)?.width]));
-const chatCaptures = Object.fromEntries(chatThemes.map((name) => [name, marketingAsset(`screenshots/quick-chat-${slug(name)}.png`)?.src]));
+const chatCaptures = Object.fromEntries(chatThemes.map((name) => [name, marketingScreenshot(`quick-chat-${slug(name)}`, locale)?.src]));
 const chatIcon = marketingAsset('branding/control-chat.png');
 const settingsIcon = marketingAsset('branding/control-settings.png');
 const firstQuota = quotas[0].windows[0].remaining;
@@ -82,26 +82,32 @@ const firstQuota = quotas[0].windows[0].remaining;
           </div>
         </div>
 
+        <button type="button" class="native-chat-launcher" data-action="expand" aria-controls="demo-quick-chat"
+          aria-label={t.openChat} hidden>
+          {chatIcon && <img src={chatIcon.src} width="20" height="20" alt="" />}
+          Quick Chat
+        </button>
         <section class="native-chat" id="demo-quick-chat" data-theme-name="Bubble Chat" aria-labelledby="demo-chat-title" hidden>
           <div class="native-chat-heading">
-            <h3 id="demo-chat-title">✦ Quick Chat</h3>
+            {chatIcon && <img src={chatIcon.src} width="26" height="26" alt="" />}
+            <h3 id="demo-chat-title">Quick Chat</h3>
             <span>DEMO</span>
+            <button type="button" data-action="collapse" aria-label={t.collapseChat}><Minus size={14} aria-hidden="true" /></button>
             <button type="button" data-action="chat" aria-label={t.closeChat}><X size={14} aria-hidden="true" /></button>
           </div>
           <div class="native-chat-pickers">
-            <span>Codex</span><span>{t.model} · demo-codex</span>
-          </div>
-          <div class="native-chat-pickers">
-            <span>{t.effort} · {t.defaultEffort}</span><span>✓ {t.stream}</span>
-          </div>
-          <label class="native-chat-design">{t.chatTheme}
-            <select name="chat-theme">
-              {chatThemes.map((name) => <option>{name}</option>)}
-            </select>
-          </label>
-          <div class="native-composer">
-            <p>{t.samplePrompt}</p>
-            <button type="button" class="native-send" data-action="replay">{t.replay}</button>
+            <span>Codex</span><span>demo-codex</span>
+            <details class="native-chat-options">
+              <summary>{t.chatOptions}</summary>
+              <div class="native-option-fields">
+                <span>{t.effort} · {t.defaultEffort}</span><span>✓ {t.stream}</span>
+                <label class="native-chat-design">{t.chatTheme}
+                  <select name="chat-theme">
+                    {chatThemes.map((name) => <option>{name}</option>)}
+                  </select>
+                </label>
+              </div>
+            </details>
           </div>
           <div class="native-transcript">
             <div class="native-user"><small>{t.sampleUser}</small><p>{t.samplePrompt}</p></div>
@@ -111,11 +117,15 @@ const firstQuota = quotas[0].windows[0].remaining;
               <table aria-label={t.sampleTitle}>
                 <tbody>
                   {t.sampleSteps.map((step, index) => (
-                    <tr data-reply-line><th scope="row">{index === 1 ? 15 : 5} min</th><td>{step}</td></tr>
+                    <tr data-reply-line><th scope="row">{t.minutes(index === 1 ? 15 : 5)}</th><td>{step}</td></tr>
                   ))}
                 </tbody>
               </table>
             </div>
+          </div>
+          <div class="native-composer">
+            <p>{t.composerHint}</p>
+            <button type="button" class="native-send" data-action="replay">{t.replay}</button>
           </div>
           <a class="native-chat-capture" data-native-chat-capture href={chatCaptures['Bubble Chat']}
             hidden={!chatCaptures['Bubble Chat']}>{t.nativeChat}</a>
@@ -203,6 +213,7 @@ const firstQuota = quotas[0].windows[0].remaining;
     #timer: number | undefined;
     #overlay = this.querySelector<HTMLElement>('.native-overlay')!;
     #chat = this.querySelector<HTMLElement>('.native-chat')!;
+    #launcher = this.querySelector<HTMLButtonElement>('.native-chat-launcher')!;
     #quotas = [...this.querySelectorAll<HTMLElement>('[data-quota]')];
     #overlayThemes = JSON.parse(this.dataset.overlay!) as Record<string, Theme>;
     #chatThemes = JSON.parse(this.dataset.chat!) as Record<string, Theme>;
@@ -325,6 +336,15 @@ const firstQuota = quotas[0].windows[0].remaining;
       switch (button.dataset.action) {
         case 'settings': this.#control('overlay-theme').focus(); break;
         case 'chat': this.#toggleChat(button); break;
+        case 'collapse':
+          this.#setChatOpen(false);
+          this.#launcher.hidden = false;
+          this.#launcher.focus();
+          break;
+        case 'expand':
+          this.#setChatOpen(true);
+          this.#chat.querySelector<HTMLButtonElement>('[data-action="collapse"]')?.focus();
+          break;
         case 'reset':
           for (const quota of this.#quotas) quota.dataset.value = quota.dataset.initial;
           this.#updateQuotas();
@@ -336,15 +356,20 @@ const firstQuota = quotas[0].windows[0].remaining;
 
     #toggleChat(button: HTMLButtonElement) {
       const open = this.#chat.hidden;
+      this.#setChatOpen(open);
+      if (!open && this.#chat.contains(button)) this.querySelector<HTMLButtonElement>('.native-tools [data-action="chat"]')?.focus();
+    }
+
+    #setChatOpen(open: boolean) {
       this.#chat.hidden = !open;
+      this.#launcher.hidden = true;
       const label = open ? this.dataset.chatClose! : this.dataset.chatOpen!;
-      for (const control of this.querySelectorAll<HTMLButtonElement>('[aria-controls="demo-quick-chat"]')) {
+      for (const control of this.querySelectorAll<HTMLButtonElement>('[data-action="chat"][aria-controls="demo-quick-chat"]')) {
         control.setAttribute('aria-expanded', String(open));
         control.setAttribute('aria-label', label);
         const text = control.querySelector('span');
         if (text) text.textContent = label;
       }
-      if (!open && this.#chat.contains(button)) this.querySelector<HTMLButtonElement>('.native-tools [data-action="chat"]')?.focus();
     }
 
     #replay() {

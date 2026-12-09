@@ -42,8 +42,8 @@ The import saves product information in a JSON file and places screenshots and G
 | --- | --- |
 | English overview | [Product copy](../src/data/ai-overlay/copy.ts) |
 | English feature descriptions | Add a translation using the feature ID. The page shows the original Korean until you add one. [Feature translations](../src/data/ai-overlay/index.ts) |
-| Main screenshot and gallery | Choose which screenshots to display. Missing files are omitted along with their links. [Main artwork](../src/components/OverlayArtwork.astro) · [Product page](../src/components/AIOverlayPage.astro) |
+| Main screenshot and gallery | Choose which screenshots to display. When there’s an English capture, add it to the screenshot map. The default capture appears when there’s no English one. [Screenshot map](../src/data/ai-overlay/index.ts) · [Product page](../src/components/AIOverlayPage.astro) |
 | Themes and Qt layout changes | Compare the new app screenshots with the browser demo. [Demo component](../src/components/OverlayDemo.astro) · [Demo styles](../src/styles/overlay-demo.css) |
 | Public repository and download links | Verify the URLs before adding them. [Product list](../src/data/products.ts) |
 
-The sync updates the reference version from the documentation and the current source version. Set the downloadable public release in the product list.
+The sync updates the reference version from the documentation and the current source version. Features with a baseline starting with `post-` appear in the development preview. Set the downloadable public release in the product list.

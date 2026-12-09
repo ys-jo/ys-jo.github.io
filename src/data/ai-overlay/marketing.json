@@ -26,6 +26,9 @@
       "verification_baseline": "v0.7.2",
       "assets": [
         "screenshots/quick-chat-bubble-chat.png",
+        "screenshots/quick-chat-options.png",
+        "screenshots/quick-chat-collapsed.png",
+        "screenshots/quick-chat-latest.png",
         "demos/quick-chat-streaming.gif"
       ]
     },
@@ -33,19 +36,21 @@
       "id": "model_catalog",
       "name": "모델 관리",
       "status": "implemented",
-      "summary": "CLI 목록·갱신, 직접 입력, 최근 사용·즐겨찾기, 알려진 조합의 추론 수준 검사.",
-      "verification_baseline": "v0.7.2",
+      "summary": "CLI 목록·갱신, 직접 입력, 최근 사용·즐겨찾기, 알려진 조합의 추론 수준 검사. 최근 목록에서 빠진 모델은 초안을 유지한 채 CLI 기본 모델로 전환할 수 있습니다.",
+      "verification_baseline": "post-v0.7.2",
       "assets": [
-        "screenshots/chat-models.png"
+        "screenshots/chat-models.png",
+        "screenshots/chat-model-recovery.png"
       ]
     },
     {
       "id": "answer_view",
       "name": "Markdown 답변과 확대 창",
       "status": "implemented",
-      "summary": "표, 코드 블록 강조·복사, 가로 스크롤, 읽기 위치와 글자 크기 조절.",
+      "summary": "표, 코드 블록 강조·복사, 가로 스크롤, 읽기 위치와 글자 크기 조절. 개발판의 확대 창과 복사 결과 표시를 포함합니다.",
       "verification_baseline": "v0.7.2",
       "assets": [
+        "screenshots/answer-short.png",
         "screenshots/answer-markdown.png"
       ]
     },
@@ -95,11 +100,46 @@
       "id": "appearance",
       "name": "디자인과 설정",
       "status": "implemented",
-      "summary": "Overlay 6종, Quick Chat 4종, 창 크기·투명도와 콘솔 색상 설정.",
+      "summary": "Overlay 6종, Quick Chat 4종, 창 크기·투명도와 콘솔 색상 설정. 개발판의 설정·채팅 창은 설치된 Noto Sans KR을 우선 사용합니다.",
       "verification_baseline": "v0.7.2",
       "assets": [
         "screenshots/settings-design.png",
         "screenshots/settings-chat.png"
+      ]
+    },
+    {
+      "id": "interface_language",
+      "name": "한국어·영어 UI",
+      "status": "implemented",
+      "summary": "설정에서 앱 언어를 한국어 또는 영어로 선택하면 열린 화면까지 즉시 갱신하며 대화 원문을 유지합니다.",
+      "verification_baseline": "post-v0.7.2",
+      "assets": [
+        "screenshots/settings-display-en.png",
+        "screenshots/quick-chat-en.png",
+        "screenshots/answer-reader-en.png"
+      ]
+    },
+    {
+      "id": "interface_font",
+      "name": "앱 글꼴 선택",
+      "status": "implemented",
+      "summary": "기본 글꼴, 시스템 글꼴과 PC에 설치된 후보를 미리 보고 설정 및 채팅에 즉시 적용합니다.",
+      "verification_baseline": "post-v0.7.2",
+      "assets": [
+        "screenshots/settings-display.png",
+        "screenshots/settings-display-en.png"
+      ]
+    },
+    {
+      "id": "quick_chat_animation",
+      "name": "Quick Chat 애니메이션",
+      "status": "implemented",
+      "summary": "입력 중 강조 효과와 창 닫기 효과를 각각 선택할 수 있습니다.",
+      "verification_baseline": "post-v0.7.2",
+      "assets": [
+        "screenshots/settings-animation.png",
+        "screenshots/settings-animation-en.png",
+        "demos/quick-chat-animation.gif"
       ]
     },
     {
@@ -116,7 +156,7 @@
       "id": "multi_ai_chat",
       "name": "Multi AI Chat",
       "status": "implemented",
-      "summary": "개발판에서 두 개 이상의 서비스에 같은 질문을 동시에 보내고 서비스별 스트리밍, 개별 중지와 독립적인 실패 상태를 가로로 비교합니다.",
+      "summary": "개발판에서 두 개 이상의 서비스에 각 CLI의 기본 모델로 같은 질문을 보내고 서비스별 스트리밍, 개별 중지와 독립적인 실패 상태를 가로로 비교합니다.",
       "verification_baseline": "post-v0.7.2",
       "target": "v0.8",
       "assets": [
@@ -378,29 +418,45 @@
       "width": 936,
       "height": 511
     },
+    "demos/quick-chat-animation.gif": {
+      "width": 644,
+      "height": 734
+    },
     "demos/quick-chat-attachments.gif": {
       "width": 644,
-      "height": 844
+      "height": 724
     },
     "demos/quick-chat-streaming.gif": {
       "width": 644,
-      "height": 844
+      "height": 724
     },
     "screenshots/answer-markdown.png": {
-      "width": 900,
-      "height": 720
+      "width": 862,
+      "height": 443
+    },
+    "screenshots/answer-reader-en.png": {
+      "width": 862,
+      "height": 252
+    },
+    "screenshots/answer-short.png": {
+      "width": 862,
+      "height": 252
     },
     "screenshots/chat-attachments.png": {
       "width": 620,
-      "height": 820
+      "height": 700
     },
     "screenshots/chat-history.png": {
       "width": 525,
       "height": 400
     },
+    "screenshots/chat-model-recovery.png": {
+      "width": 620,
+      "height": 600
+    },
     "screenshots/chat-models.png": {
       "width": 620,
-      "height": 820
+      "height": 700
     },
     "screenshots/connection-center.png": {
       "width": 850,
@@ -440,19 +496,35 @@
     },
     "screenshots/quick-chat-bubble-chat.png": {
       "width": 620,
-      "height": 820
+      "height": 700
+    },
+    "screenshots/quick-chat-collapsed.png": {
+      "width": 148,
+      "height": 45
     },
     "screenshots/quick-chat-developer-console.png": {
       "width": 620,
-      "height": 820
+      "height": 700
+    },
+    "screenshots/quick-chat-en.png": {
+      "width": 620,
+      "height": 700
     },
     "screenshots/quick-chat-glass-assistant.png": {
       "width": 620,
-      "height": 820
+      "height": 700
+    },
+    "screenshots/quick-chat-latest.png": {
+      "width": 620,
+      "height": 700
     },
     "screenshots/quick-chat-minimal-light.png": {
       "width": 620,
-      "height": 820
+      "height": 700
+    },
+    "screenshots/quick-chat-options.png": {
+      "width": 620,
+      "height": 700
     },
     "screenshots/settings-advanced.png": {
       "width": 820,
@@ -462,11 +534,23 @@
       "width": 820,
       "height": 760
     },
+    "screenshots/settings-animation-en.png": {
+      "width": 820,
+      "height": 760
+    },
+    "screenshots/settings-animation.png": {
+      "width": 820,
+      "height": 760
+    },
     "screenshots/settings-chat.png": {
       "width": 820,
       "height": 760
     },
     "screenshots/settings-design.png": {
+      "width": 820,
+      "height": 760
+    },
+    "screenshots/settings-display-en.png": {
       "width": 820,
       "height": 760
     },

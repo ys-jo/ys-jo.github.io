@@ -75,6 +75,14 @@ Run the service’s connection test again. Connection Center reports sign-in sta
 
 Open Settings from the tray and choose your monitor and position under the display settings. You can also adjust the widget’s size and opacity there.
 
+### Where can I change the app language and font?
+
+In development builds after v0.7.2, open **Settings → Display** (**설정 → 화면 설정** in Korean). Choose English or Korean and preview the app font before applying it. **Save and Apply** updates the language in open Quick Chat and answer windows while keeping your draft and attachments. [See the settings capture](../#screenshots)
+
+### What if my Quick Chat model disappears from the list?
+
+In development builds after v0.7.2, if a Codex or Gemini model goes missing after a refresh, Quick Chat lets you switch to the CLI default and keep your draft.
+
 ### Will moving the app folder remove my settings?
 
 AI Overlay stores its settings and local databases under `%LOCALAPPDATA%\AIOverlay`. If you’ve enabled Windows startup, save that setting again after moving the app so it points to the new folder.

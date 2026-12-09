@@ -1,5 +1,5 @@
 ---
-import { marketingAsset } from '../data/ai-overlay';
+import { marketingScreenshot } from '../data/ai-overlay';
 import { overlayCopy } from '../data/ai-overlay/copy';
 import type { Locale } from '../i18n/locales';
 import '../styles/overlay-product.css';
@@ -7,8 +7,8 @@ import '../styles/overlay-product.css';
 interface Props { locale: Locale; compact?: boolean }
 const { locale, compact = false } = Astro.props;
 const t = overlayCopy[locale];
-const overlay = marketingAsset('screenshots/overlay-classic.png');
-const chat = marketingAsset('screenshots/quick-chat-bubble-chat.png');
+const overlay = marketingScreenshot('overlay-classic', locale);
+const chat = marketingScreenshot('quick-chat-bubble-chat', locale);
 ---
 
 {(overlay || chat) && (

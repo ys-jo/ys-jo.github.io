@@ -38,7 +38,7 @@ ai-overlay-demo:not(:defined) :is(.demo-controls, .native-tools button, .native-
   padding: clamp(.65rem, 3vw, 2.1rem) clamp(.55rem, 2vw, 1.25rem);
 }
 
-.native-overlay, .native-chat {
+.native-overlay, .native-chat, .native-chat-launcher {
   font-family: "Segoe UI", "Malgun Gothic", system-ui, sans-serif;
   border: 1px solid var(--native-outline);
   border-radius: var(--native-radius);
@@ -157,11 +157,27 @@ ai-overlay-demo:not(:defined) :is(.demo-controls, .native-tools button, .native-
   --native-assistant: var(--theme-assistant, #202e40);
   --native-accent: var(--theme-accent, #65dfba);
   width: min(100%, 34rem);
+  justify-self: end;
   display: grid;
   gap: .58rem;
   padding: .75rem;
   font-size: .83rem;
 }
+.native-chat-launcher {
+  --native-background: #25424b;
+  --native-outline: #65dfba;
+  --native-radius: 999px;
+  --native-text: #edf3fa;
+  display: inline-flex;
+  align-items: center;
+  justify-self: end;
+  gap: .4rem;
+  padding: .35rem .9rem;
+  font-size: .83rem;
+}
+.native-chat-launcher:hover { background: #31545d; }
+.native-chat[hidden], .native-chat-launcher[hidden] { display: none; }
+.native-chat { font-family: "Noto Sans KR", "Malgun Gothic", "Segoe UI", system-ui, sans-serif; }
 .native-chat[data-theme-name="Glass Assistant"] {
   background: linear-gradient(135deg, rgb(41 53 77 / .957), rgb(22 31 49 / .937) 55%, rgb(16 25 42 / .914));
 }
@@ -174,18 +190,39 @@ ai-overlay-demo:not(:defined) :is(.demo-controls, .native-tools button, .native-
 .native-chat-heading { display: flex; align-items: center; gap: .55rem; }
 .native-chat-heading h3 { flex: 1; font-family: inherit; font-weight: 700; font-size: 1.12rem; line-height: 1.4; letter-spacing: 0; text-align: start; }
 .native-chat-heading > span, .native-chat small { color: var(--native-muted); font-size: .75rem; }
-.native-chat button, .native-chat-design select, .native-chat-pickers span, .native-composer p {
+.native-chat button, .native-chat-design select, .native-chat-pickers > span, .native-chat-options summary {
   padding: .34rem .49rem;
   border: 1px solid var(--native-outline);
   border-radius: .48rem;
   background: var(--native-assistant);
 }
-.native-chat button:hover, .native-chat select:hover { border-color: var(--native-accent); }
-.native-chat-pickers { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: .45rem; }
-.native-chat-design { display: flex; gap: .4rem; align-items: center; }
+.native-chat :is(button, select, summary):hover { border-color: var(--native-accent); }
+.native-chat-pickers { display: grid; grid-template-columns: minmax(4.5rem, 1fr) minmax(0, 3fr); gap: .4rem; }
+.native-chat-options { grid-column: 1 / -1; }
+.native-chat-options summary { width: fit-content; margin-inline-start: auto; cursor: pointer; }
+.native-option-fields {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .38rem .6rem;
+  margin-top: .38rem;
+  padding: .43rem .5rem;
+  border: 1px solid var(--native-outline);
+  border-radius: .58rem;
+  background: var(--native-assistant);
+}
+.native-chat-design { display: flex; flex: 1 1 100%; flex-wrap: wrap; gap: .4rem; align-items: center; }
 .native-chat-design select { min-width: 0; flex: 1; color: var(--native-text); }
-.native-composer { display: grid; justify-items: end; gap: .42rem; }
-.native-composer p { width: 100%; min-height: 2.35rem; color: var(--native-muted); }
+.native-composer {
+  display: grid;
+  justify-items: end;
+  gap: .42rem;
+  padding: .5rem;
+  border: 1px solid var(--native-outline);
+  border-radius: .65rem;
+  background: color-mix(in srgb, var(--native-background), var(--native-assistant) 60%);
+}
+.native-composer p { width: 100%; min-height: 2rem; color: var(--native-muted); }
 .native-chat .native-send { background: var(--native-accent); color: var(--native-ink, #000); font-weight: 700; }
 .native-chat[data-theme-name="Minimal Light"] .native-send { color: #fff; }
 .native-chat[data-theme-name="Glass Assistant"] .native-send { background: linear-gradient(135deg, #b1dfff, #83a9ed); color: #142235; }
@@ -200,7 +237,7 @@ ai-overlay-demo:not(:defined) :is(.demo-controls, .native-tools button, .native-
 .native-chat-capture { justify-self: start; color: var(--native-muted); font-size: .76rem; text-decoration: underline; }
 .native-chat-capture:hover { color: var(--native-text); }
 
-.demo-controls { display: grid; gap: .8rem; padding: 1rem; border: 1px solid var(--border); border-radius: .9rem; background: var(--surface); }
+.demo-controls { display: grid; align-content: start; gap: .8rem; padding: 1rem; border: 1px solid var(--border); border-radius: .9rem; background: var(--surface); }
 .demo-field { display: grid; gap: .36rem; font-size: .86rem; font-weight: 630; }
 .demo-controls :is(select, input[type="color"]) {
   width: 100%;
