@@ -2,11 +2,11 @@
 
 [한국어](README.md)
 
-This repository hosts the website for **LayerWorks**, an independent studio building desktop tools for everyday work. Its first product, AI Overlay, has a feature overview, captures from the Windows app, and a browser demo.
+**LayerWorks** is an independent studio that makes desktop tools for everyday work. This repository contains the studio website. See what our first product, AI Overlay, can do, look through screenshots from the Windows app, or try the widget in your browser.
 
 ## Quick start
 
-Use Node.js 22.x (22.12 or later) or 24 and above, with npm. Run these commands from the repository root.
+You’ll need Node.js 22.x (22.12 or later) or Node.js 24 or later, plus npm. Run the following commands from the repository root.
 
 ```powershell
 npm ci
@@ -35,7 +35,7 @@ npm run dev
 | Locales and shared interface copy | [Translations](src/i18n/) |
 | Shared colors, fonts, and responsive layout | [Styles](src/styles/global.css) |
 
-To add a product, give it a unique `slug`, descriptions in both languages, and any available logo and image. The same entry generates the product card and page. Fill in `release` once a public version and its download URL are verified.
+To add a product, create an entry with a unique `slug`, Korean and English descriptions, and any available artwork. The site uses that entry to build both the product card and the detail page. Fill in `release` once you’ve verified the version and public download URL.
 
 ## Documentation
 
