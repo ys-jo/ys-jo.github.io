@@ -1,5 +1,6 @@
 ---
 import Home from '../components/Home.astro';
+import AIOverlayPage from '../components/AIOverlayPage.astro';
 import ProductActions from '../components/ProductActions.astro';
 import ProductArtwork from '../components/ProductArtwork.astro';
 import ProductFacts from '../components/ProductFacts.astro';
@@ -39,11 +40,12 @@ const t = messages[locale];
 ---
 
 {props.page === 'home' ? <Home {locale} /> : props.page === 'product' ? (
+  props.product.slug === 'ai-overlay' ? <AIOverlayPage product={props.product} {locale} {path} /> :
   <SiteLayout {locale} {path} title={props.product.name} description={props.product.copy[locale].description}>
     <section class="shell detail-page">
       <a class="back-link" href={`${localizedPath(locale)}#products`}>{t.backToProducts}</a>
       <div class="detail-title">
-        <img src={props.product.logo} alt="" width="52" height="52" />
+        {props.product.logo && <img src={props.product.logo} alt="" width="52" height="52" />}
         <div>
           {props.product.status === 'development' && <p class="product-status"><span></span>{t.development}</p>}
           <h1>{props.product.name}</h1>

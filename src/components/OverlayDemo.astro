@@ -1,0 +1,371 @@
+---
+import { LockKeyhole, RotateCcw, X } from '@lucide/astro';
+import { aiOverlay, marketingAsset } from '../data/ai-overlay';
+import { overlayCopy } from '../data/ai-overlay/copy';
+import type { Locale } from '../i18n/locales';
+import '../styles/overlay-demo.css';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = overlayCopy[locale];
+const { colors, presets, quotas, warningColor } = aiOverlay;
+const overlayThemes = Object.keys(colors.overlay);
+const chatThemes = Object.keys(colors.quick_chat);
+const serviceColors: Record<string, string> = colors.service_colors;
+const serviceLabel = (service: string) => service === 'Gemini' ? 'Gemini (agy)' : service === 'ChatGPT 웹' ? t.webService : service;
+const windowLabel = (label: string) => label === '예시' ? t.sampleWindow : label;
+const showReset = (seconds: number) => `${Math.floor(seconds / 3600)}h ${String(Math.floor(seconds / 60) % 60).padStart(2, '0')}m`;
+const slug = (name: string) => name.toLowerCase().replaceAll(' ', '-');
+const nativeCaptures = Object.fromEntries(overlayThemes.map((name) => [name, marketingAsset(`screenshots/overlay-${slug(name)}.png`)?.src]));
+const nativeWidths = Object.fromEntries(overlayThemes.map((name) => [name, marketingAsset(`screenshots/overlay-${slug(name)}.png`)?.width]));
+const chatCaptures = Object.fromEntries(chatThemes.map((name) => [name, marketingAsset(`screenshots/quick-chat-${slug(name)}.png`)?.src]));
+const chatIcon = marketingAsset('branding/control-chat.png');
+const settingsIcon = marketingAsset('branding/control-settings.png');
+const firstQuota = quotas[0].windows[0].remaining;
+---
+
+<ai-overlay-demo
+  data-overlay={JSON.stringify(colors.overlay)}
+  data-chat={JSON.stringify(colors.quick_chat)}
+  data-presets={JSON.stringify(presets)}
+  data-captures={JSON.stringify(nativeCaptures)}
+  data-chat-captures={JSON.stringify(chatCaptures)}
+  data-widths={JSON.stringify(nativeWidths)}
+  data-warning={warningColor}
+  data-chat-open={t.openChat}
+  data-chat-close={t.closeChat}
+  data-reset={t.quotasReset}
+  data-reply-playing={t.replyStreaming}
+  data-reply-complete={t.replyComplete}>
+  <div class="demo-layout">
+    <div class="demo-workspace">
+      <div class="demo-stage-caption">
+        <span><span class="demo-indicator"></span>{t.demoIndicator}</span>
+        <a data-native-capture href={nativeCaptures.Classic} hidden={!nativeCaptures.Classic}>{t.nativeOverlay}</a>
+      </div>
+      <div class="demo-stage">
+        <div class="native-overlay" data-theme-name="Classic">
+          <div class="native-overlay-header">
+            <span>AI OVERLAY / DEMO DATA</span>
+            <div class="native-tools">
+              <span class="native-demo-state">● DEMO</span>
+              <button type="button" data-action="chat" aria-controls="demo-quick-chat" aria-expanded="false" aria-label={t.openChat}>
+                {chatIcon ? <img src={chatIcon.src} alt="" width="20" height="20" /> : '⋯'}
+              </button>
+              <button type="button" data-action="settings" aria-label={t.demoSettings}>
+                {settingsIcon ? <img src={settingsIcon.src} alt="" width="20" height="20" /> : '⚙'}
+              </button>
+              <LockKeyhole size={14} aria-hidden="true" />
+            </div>
+          </div>
+          <div class="native-quotas">
+            {quotas.map(({ service, windows }, index) => {
+              const [current, next] = windows;
+              return (
+                <div class="native-quota" data-quota={index} data-initial={current.remaining}
+                  data-value={current.remaining} style={`--service-color: ${serviceColors[service]}; --remaining: ${current.remaining}%`}>
+                  <span class="native-quota-name">{serviceLabel(service)}</span>
+                  <span class="native-quota-number">
+                    <span class="window-label">{windowLabel(current.label)} </span><span data-value-text>{current.remaining}%</span>
+                    {next && <span class="next-window"> {windowLabel(next.label)} {next.remaining}%</span>}
+                  </span>
+                  <span class="native-track" aria-hidden="true"></span>
+                  <span class="native-reset">{windowLabel(current.label)} · {showReset(current.resetsIn)}
+                    {next && <span> | {windowLabel(next.label)} {next.remaining}%</span>}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+          <div class="native-overlay-footer">
+            <button type="button" data-action="reset" aria-label={t.resetQuotas}><RotateCcw size={12} aria-hidden="true" /> {t.reset}</button>
+          </div>
+        </div>
+
+        <section class="native-chat" id="demo-quick-chat" data-theme-name="Bubble Chat" aria-labelledby="demo-chat-title" hidden>
+          <div class="native-chat-heading">
+            <h3 id="demo-chat-title">✦ Quick Chat</h3>
+            <span>DEMO</span>
+            <button type="button" data-action="chat" aria-label={t.closeChat}><X size={14} aria-hidden="true" /></button>
+          </div>
+          <div class="native-chat-pickers">
+            <span>Codex</span><span>{t.model} · demo-codex</span>
+          </div>
+          <div class="native-chat-pickers">
+            <span>{t.effort} · {t.defaultEffort}</span><span>✓ {t.stream}</span>
+          </div>
+          <label class="native-chat-design">{t.chatTheme}
+            <select name="chat-theme">
+              {chatThemes.map((name) => <option>{name}</option>)}
+            </select>
+          </label>
+          <div class="native-composer">
+            <p>{t.samplePrompt}</p>
+            <button type="button" class="native-send" data-action="replay">{t.replay}</button>
+          </div>
+          <div class="native-transcript">
+            <div class="native-user"><small>{t.sampleUser}</small><p>{t.samplePrompt}</p></div>
+            <div class="native-answer">
+              <small>Codex · {t.sampleNote}</small>
+              <p>{t.sampleTitle}</p>
+              <table aria-label={t.sampleTitle}>
+                <tbody>
+                  {t.sampleSteps.map((step, index) => (
+                    <tr data-reply-line><th scope="row">{index === 1 ? 15 : 5} min</th><td>{step}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <a class="native-chat-capture" data-native-chat-capture href={chatCaptures['Bubble Chat']}
+            hidden={!chatCaptures['Bubble Chat']}>{t.nativeChat}</a>
+          <p class="sr-only" role="status" data-reply-status></p>
+        </section>
+      </div>
+      <p class="sr-only" role="status" data-demo-status></p>
+    </div>
+
+    <div class="demo-controls">
+      <label class="demo-field">{t.overlayTheme}
+        <select name="overlay-theme">{overlayThemes.map((name) => <option>{name}</option>)}</select>
+      </label>
+      <label class="demo-field">{t.chatTheme}
+        <select name="chat-theme">{chatThemes.map((name) => <option>{name}</option>)}</select>
+      </label>
+      <button type="button" class="button button-secondary demo-chat-toggle" data-action="chat"
+        aria-controls="demo-quick-chat" aria-expanded="false"><span>{t.openChat}</span></button>
+
+      <label class="demo-field demo-range">
+        <span>{t.scale} <output for="demo-scale">100%</output></span>
+        <input type="range" id="demo-scale" name="scale" min="75" max="150" step="5" value="100" />
+      </label>
+      <label class="demo-field demo-range">
+        <span>{t.opacity} <output for="demo-opacity">88%</output></span>
+        <input type="range" id="demo-opacity" name="opacity" min="25" max="100" value="88" />
+      </label>
+      <label class="demo-field">{t.service}
+        <select name="quota-service">
+          {quotas.map(({ service }, index) => <option value={index}>{serviceLabel(service)}</option>)}
+        </select>
+      </label>
+      <label class="demo-field demo-range">
+        <span>{t.quota} <output for="demo-quota">{firstQuota}%</output></span>
+        <input type="range" id="demo-quota" name="quota" min="0" max="100" value={firstQuota}
+          aria-describedby="demo-quota-warning" />
+      </label>
+      <p class="demo-quota-warning" id="demo-quota-warning" hidden>{t.warningActive}</p>
+      <label class="demo-field demo-range">
+        <span>{t.warning} <output for="demo-warning">20%</output></span>
+        <input type="range" id="demo-warning" name="warning" min="5" max="50" step="5" value="20"
+          aria-describedby="demo-warning-hint" />
+      </label>
+      <p id="demo-warning-hint" class="demo-hint">{t.warningHint}</p>
+
+      {([
+        ['terminal', t.terminalPalette],
+        ['console', t.consolePalette],
+      ] as const).map(([kind, label]) => (
+        <fieldset class="demo-palette" data-palette={kind} hidden>
+          <legend>{label}</legend>
+          <select name={`${kind}-preset`} aria-label={label}>
+            {Object.keys(presets).map((name) => <option>{name}</option>)}
+            <option value="custom">{t.custom}</option>
+          </select>
+          <div>
+            <label>{t.background} <input name={`${kind}-background`} type="color" value={presets.Phosphor.background} /></label>
+            <label>{t.foreground} <input name={`${kind}-foreground`} type="color" value={presets.Phosphor.foreground} /></label>
+          </div>
+        </fieldset>
+      ))}
+    </div>
+  </div>
+</ai-overlay-demo>
+
+<script>
+  type Theme = Record<string, string | number>;
+  type Preset = { foreground: string; background: string };
+
+  function luminance(hex: string) {
+    return [1, 3, 5].reduce((total, offset, index) => {
+      const channel = parseInt(hex.slice(offset, offset + 2), 16) / 255;
+      const linear = channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4;
+      return total + linear * [.2126, .7152, .0722][index];
+    }, 0);
+  }
+
+  function contrast(first: string, second: string) {
+    const levels = [luminance(first), luminance(second)].sort((a, b) => b - a);
+    return (levels[0] + .05) / (levels[1] + .05);
+  }
+
+  class AIOverlayDemo extends HTMLElement {
+    #abort = new AbortController();
+    #timer: number | undefined;
+    #overlay = this.querySelector<HTMLElement>('.native-overlay')!;
+    #chat = this.querySelector<HTMLElement>('.native-chat')!;
+    #quotas = [...this.querySelectorAll<HTMLElement>('[data-quota]')];
+    #overlayThemes = JSON.parse(this.dataset.overlay!) as Record<string, Theme>;
+    #chatThemes = JSON.parse(this.dataset.chat!) as Record<string, Theme>;
+    #presets = JSON.parse(this.dataset.presets!) as Record<string, Preset>;
+    #captures = JSON.parse(this.dataset.captures!) as Record<string, string>;
+    #chatCaptures = JSON.parse(this.dataset.chatCaptures!) as Record<string, string>;
+    #widths = JSON.parse(this.dataset.widths!) as Record<string, number>;
+
+    #control<T extends HTMLInputElement | HTMLSelectElement>(name: string) {
+      return this.querySelector<T>(`[name="${name}"]`)!;
+    }
+
+    connectedCallback() {
+      this.#abort = new AbortController();
+      this.addEventListener('input', (event) => this.#input(event), { signal: this.#abort.signal });
+      this.addEventListener('click', (event) => this.#click(event), { signal: this.#abort.signal });
+      this.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !this.#chat.hidden && event.target instanceof Node && this.#chat.contains(event.target)) {
+          this.#toggleChat(this.#chat.querySelector<HTMLButtonElement>('[data-action="chat"]')!);
+        }
+      }, { signal: this.#abort.signal });
+      this.style.setProperty('--quota-warning', this.dataset.warning!);
+      this.#updateThemes();
+      this.#updateQuotas();
+    }
+
+    disconnectedCallback() {
+      this.#abort.abort();
+      window.clearTimeout(this.#timer);
+    }
+
+    #applyTheme(window: HTMLElement, name: string, theme: Theme, consoleType?: string) {
+      window.dataset.themeName = name;
+      for (const [key, value] of Object.entries(theme)) {
+        window.style.setProperty(`--theme-${key.replace('_px', '')}`, typeof value === 'number' ? `${value}px` : value);
+      }
+      if (!consoleType) {
+        for (const property of ['--native-console-background', '--native-foreground', '--native-warning', '--native-ink']) {
+          window.style.removeProperty(property);
+        }
+        return;
+      }
+      const background = this.#control<HTMLInputElement>(`${consoleType}-background`).value;
+      const foreground = this.#control<HTMLInputElement>(`${consoleType}-foreground`).value;
+      window.style.setProperty('--native-console-background', background);
+      window.style.setProperty('--native-foreground', foreground);
+      window.style.setProperty('--native-ink', contrast(foreground, '#ffffff') > contrast(foreground, '#000000') ? '#fff' : '#000');
+      const warning = this.dataset.warning!;
+      window.style.setProperty('--native-warning', contrast(background, warning) < 3 ? '#b42332' : warning);
+    }
+
+    #updateThemes() {
+      const overlay = this.#control<HTMLSelectElement>('overlay-theme').value;
+      const chat = this.#control<HTMLSelectElement>('chat-theme').value;
+      this.#applyTheme(this.#overlay, overlay, this.#overlayThemes[overlay], overlay === 'Terminal' ? 'terminal' : undefined);
+      this.#applyTheme(this.#chat, chat, this.#chatThemes[chat], chat === 'Developer Console' ? 'console' : undefined);
+      this.#overlay.style.setProperty('--natural-width', `${this.#widths[overlay] ?? (overlay === 'Card Stack' ? 302 : 692)}px`);
+      this.#updateCapture('[data-native-capture]', this.#captures[overlay]);
+      this.#updateCapture('[data-native-chat-capture]', this.#chatCaptures[chat]);
+      this.querySelector<HTMLElement>('[data-palette="terminal"]')!.hidden = overlay !== 'Terminal';
+      this.querySelector<HTMLElement>('[data-palette="console"]')!.hidden = chat !== 'Developer Console';
+    }
+
+    #updateCapture(selector: string, url?: string) {
+      const capture = this.querySelector<HTMLAnchorElement>(selector)!;
+      capture.hidden = !url;
+      if (url) capture.href = url;
+      else capture.removeAttribute('href');
+    }
+
+    #updateQuotas() {
+      const threshold = this.#control<HTMLInputElement>('warning').valueAsNumber;
+      for (const quota of this.#quotas) {
+        const value = Number(quota.dataset.value);
+        quota.style.setProperty('--remaining', `${value}%`);
+        quota.toggleAttribute('data-low', value <= threshold);
+        quota.querySelector('[data-value-text]')!.textContent = `${value}%`;
+      }
+      const selected = this.#quotas[Number(this.#control<HTMLSelectElement>('quota-service').value)];
+      this.#control<HTMLInputElement>('quota').value = selected.dataset.value!;
+      this.querySelector<HTMLElement>('#demo-quota-warning')!.hidden = !selected.hasAttribute('data-low');
+      this.#updateRanges();
+    }
+
+    #updateRanges() {
+      for (const name of ['scale', 'opacity', 'quota', 'warning']) {
+        const input = this.#control<HTMLInputElement>(name);
+        this.querySelector(`output[for="${input.id}"]`)!.textContent = `${input.value}%`;
+      }
+      this.#overlay.style.setProperty('--widget-scale', String(this.#control<HTMLInputElement>('scale').valueAsNumber / 100));
+      this.#overlay.style.setProperty('--widget-opacity', String(this.#control<HTMLInputElement>('opacity').valueAsNumber / 100));
+    }
+
+    #input(event: Event) {
+      const target = event.target;
+      if (!(target instanceof HTMLInputElement || target instanceof HTMLSelectElement)) return;
+      const name = target.name;
+      if (name === 'quota') this.#quotas[Number(this.#control('quota-service').value)].dataset.value = target.value;
+      if (name === 'chat-theme') {
+        for (const select of this.querySelectorAll<HTMLSelectElement>('[name="chat-theme"]')) select.value = target.value;
+      }
+      const palette = target.closest<HTMLElement>('[data-palette]')?.dataset.palette;
+      if (palette) {
+        const chooser = this.#control<HTMLSelectElement>(`${palette}-preset`);
+        if (target === chooser && target.value !== 'custom') {
+          const preset = this.#presets[target.value];
+          this.#control<HTMLInputElement>(`${palette}-background`).value = preset.background;
+          this.#control<HTMLInputElement>(`${palette}-foreground`).value = preset.foreground;
+        } else {
+          chooser.value = 'custom';
+        }
+      }
+      this.#updateThemes();
+      this.#updateQuotas();
+    }
+
+    #click(event: MouseEvent) {
+      const button = event.target instanceof Element && event.target.closest<HTMLButtonElement>('button[data-action]');
+      if (!button) return;
+      switch (button.dataset.action) {
+        case 'settings': this.#control('overlay-theme').focus(); break;
+        case 'chat': this.#toggleChat(button); break;
+        case 'reset':
+          for (const quota of this.#quotas) quota.dataset.value = quota.dataset.initial;
+          this.#updateQuotas();
+          this.querySelector('[data-demo-status]')!.textContent = this.dataset.reset!;
+          break;
+        case 'replay': this.#replay(); break;
+      }
+    }
+
+    #toggleChat(button: HTMLButtonElement) {
+      const open = this.#chat.hidden;
+      this.#chat.hidden = !open;
+      const label = open ? this.dataset.chatClose! : this.dataset.chatOpen!;
+      for (const control of this.querySelectorAll<HTMLButtonElement>('[aria-controls="demo-quick-chat"]')) {
+        control.setAttribute('aria-expanded', String(open));
+        control.setAttribute('aria-label', label);
+        const text = control.querySelector('span');
+        if (text) text.textContent = label;
+      }
+      if (!open && this.#chat.contains(button)) this.querySelector<HTMLButtonElement>('.native-tools [data-action="chat"]')?.focus();
+    }
+
+    #replay() {
+      window.clearTimeout(this.#timer);
+      const lines = [...this.querySelectorAll<HTMLElement>('[data-reply-line]')];
+      const status = this.querySelector('[data-reply-status]')!;
+      const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (!reducedMotion) for (const line of lines) line.hidden = true;
+      status.textContent = this.dataset.replyPlaying!;
+      const showLine = () => {
+        const line = lines.shift();
+        if (line) {
+          line.hidden = false;
+          this.#timer = window.setTimeout(showLine, reducedMotion ? 0 : 170);
+        } else {
+          status.textContent = this.dataset.replyComplete!;
+        }
+      };
+      showLine();
+    }
+  }
+
+  if (!customElements.get('ai-overlay-demo')) customElements.define('ai-overlay-demo', AIOverlayDemo);
+</script>

@@ -1,0 +1,23 @@
+---
+import { marketingAsset } from '../data/ai-overlay';
+import { overlayCopy } from '../data/ai-overlay/copy';
+import type { Locale } from '../i18n/locales';
+import '../styles/overlay-product.css';
+
+interface Props { locale: Locale; compact?: boolean }
+const { locale, compact = false } = Astro.props;
+const t = overlayCopy[locale];
+const overlay = marketingAsset('screenshots/overlay-classic.png');
+const chat = marketingAsset('screenshots/quick-chat-bubble-chat.png');
+---
+
+{(overlay || chat) && (
+  <figure class:list={['capture-showcase', { 'capture-showcase-compact': compact }]}>
+    <div class="capture-stage">
+      <span class="capture-badge">{t.captured}</span>
+      {overlay && <img class="capture-overlay" {...overlay} alt={t.screenOverlay} loading={compact ? 'lazy' : 'eager'} decoding="async" />}
+      {(!compact || !overlay) && chat && <img class="capture-chat" {...chat} alt={t.screenChat} loading={compact ? 'lazy' : 'eager'} decoding="async" />}
+    </div>
+    {!compact && <figcaption>{t.screenshotCaption}</figcaption>}
+  </figure>
+)}

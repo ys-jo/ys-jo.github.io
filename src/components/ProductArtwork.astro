@@ -1,5 +1,5 @@
 ---
-import OverlayPreview from './OverlayPreview.astro';
+import OverlayArtwork from './OverlayArtwork.astro';
 import type { Product } from '../data/products';
 import type { Locale } from '../i18n/locales';
 
@@ -10,4 +10,4 @@ const { product, locale, compact = false } = Astro.props;
 {product.image ? (
   <img class="product-image" src={product.image.src} alt={product.image.alt[locale]}
     width={product.image.width} height={product.image.height} loading={compact ? 'lazy' : 'eager'} decoding="async" />
-) : product.preview === 'overlay' && <OverlayPreview {product} {locale} {compact} />}
+) : product.preview === 'overlay' && <OverlayArtwork {locale} {compact} />}

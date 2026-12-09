@@ -1,0 +1,154 @@
+---
+import { Activity, CodeXml, FileText, Layers, Link, MessageSquare, Paperclip } from '@lucide/astro';
+import type { Product } from '../data/products';
+import { aiOverlay, localizedFeatures, marketingAsset } from '../data/ai-overlay';
+import { overlayCopy } from '../data/ai-overlay/copy';
+import { localizedPath, type Locale } from '../i18n/locales';
+import { messages } from '../i18n/messages';
+import SiteLayout from '../layouts/SiteLayout.astro';
+import OverlayDemo from './OverlayDemo.astro';
+import ProductActions from './ProductActions.astro';
+import ProductArtwork from './ProductArtwork.astro';
+import ProductFacts from './ProductFacts.astro';
+
+interface Props { product: Product; locale: Locale; path: string }
+const { product, locale, path } = Astro.props;
+const t = overlayCopy[locale];
+const common = messages[locale];
+const features = localizedFeatures(locale);
+const shipped = features.filter((feature) => feature.status === 'implemented');
+const planned = features.filter((feature) => feature.status === 'planned');
+const featureIcons: Record<string, typeof Activity> = {
+  usage_overlay: Activity, quick_chat: MessageSquare, model_catalog: Layers, answer_view: FileText,
+  attachments: Paperclip, connection_center: Link, appearance: Layers,
+};
+const gallery = [
+  { title: t.overlayRecording, alt: t.screenOverlay, still: 'overlay-classic', gif: 'overlay-themes' },
+  { title: t.chatRecording, alt: t.screenChat, still: 'quick-chat-bubble-chat', gif: 'quick-chat-streaming' },
+  { title: t.attachmentRecording, alt: t.screenAttachments, still: 'chat-attachments', gif: 'quick-chat-attachments' },
+  { title: t.screenConnection, alt: t.screenConnection, still: 'connection-center' },
+  { title: t.screenSettings, alt: t.screenSettings, still: 'settings-design' },
+  { title: t.screenAnswer, alt: t.screenAnswer, still: 'answer-markdown' },
+].map(({ title, alt, still, gif }) => ({
+  title, alt, still: marketingAsset(`screenshots/${still}.png`), gif: gif && marketingAsset(`demos/${gif}.gif`),
+})).filter(({ still, gif }) => still || gif);
+const baselineDate = aiOverlay.baselineDate && new Intl.DateTimeFormat(locale, {
+  dateStyle: 'medium', timeZone: 'UTC',
+}).format(new Date(aiOverlay.baselineDate + 'T00:00:00Z'));
+---
+
+<SiteLayout {locale} {path} title={product.name} description={product.copy[locale].description}>
+  <div class="overlay-product">
+    <section class="overlay-hero">
+      <div class="shell">
+        <a class="back-link" href={`${localizedPath(locale)}#products`}>{common.backToProducts}</a>
+        <div class="overlay-hero-grid">
+          <div class="overlay-hero-copy">
+            <div class="overlay-wordmark">
+              {product.logo && <img src={product.logo} width="48" height="48" alt="" />}
+              <span>{product.name}</span>
+            </div>
+            <h1>{product.copy[locale].tagline}</h1>
+            <p>{product.copy[locale].description}</p>
+            <ProductFacts {product} {locale} />
+            <div class="product-actions">
+              <a class="button overlay-primary" href="#demo">{t.demo}</a>
+              {gallery.length > 0 && <a class="button button-secondary" href="#screenshots">{t.gallery}</a>}
+            </div>
+          </div>
+          <ProductArtwork {product} {locale} />
+        </div>
+      </div>
+    </section>
+
+    <div class="shell overlay-content">
+      <section id="features" class="overlay-section" aria-labelledby="features-heading">
+        <div class="section-heading">
+          <p class="section-kicker">{t.features}</p>
+          <h2 id="features-heading">{t.available}</h2>
+          <p>{t.featuresIntro}</p>
+        </div>
+        <ul class="overlay-features">
+          {shipped.map((feature) => {
+            const Icon = featureIcons[feature.id] ?? CodeXml;
+            return (
+              <li lang={feature.language}>
+                <Icon size={20} aria-hidden="true" />
+                <h3>{feature.name}</h3>
+                <p>{feature.summary}</p>
+                {feature.verification_baseline?.startsWith('post-') &&
+                  <span class="feature-baseline" lang={locale}>{t.postRelease} · {feature.verification_baseline.slice(5)}</span>}
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+
+      <section id="demo" class="overlay-section" aria-labelledby="demo-heading">
+        <div class="section-heading">
+          <p class="section-kicker">{t.demo}</p>
+          <h2 id="demo-heading">{t.demoHeading}</h2>
+          <p>{t.demoIntro}</p>
+        </div>
+        <OverlayDemo {locale} />
+      </section>
+
+      {gallery.length > 0 && (
+        <section id="screenshots" class="overlay-section" aria-labelledby="screenshots-heading">
+          <div class="section-heading">
+            <h2 id="screenshots-heading">{t.gallery}</h2>
+            <p>{t.screenshotCaption}</p>
+          </div>
+          <div class="overlay-gallery">
+            {gallery.map(({ title, alt, still, gif }) => (
+              <figure>
+                {still && <a class="gallery-frame" href={still.src}>
+                  <img {...still} alt={alt} loading="lazy" decoding="async" />
+                </a>}
+                <figcaption>
+                  <span>{title}</span>
+                  {gif && <a href={gif.src}>{t.watch}</a>}
+                </figcaption>
+              </figure>
+            ))}
+          </div>
+        </section>
+      )}
+
+      <div class="overlay-info-grid">
+        <section id="setup" class="overlay-section overlay-info" aria-labelledby="setup-heading">
+          <h2 id="setup-heading">{t.setup}</h2>
+          <p>{t.requirements}</p>
+          <ol><li>{t.installation}</li><li>{t.connection}</li></ol>
+          <div class="product-actions"><ProductActions {product} {locale} /></div>
+          {!product.release?.downloadUrl && <p class="support-note">{t.releaseStatus}</p>}
+        </section>
+        <section id="changelog" class="overlay-section overlay-info" aria-labelledby="version-heading">
+          <h2 id="version-heading">{t.changelog}</h2>
+          <p class="section-kicker">{t.baseline} · {aiOverlay.baseRelease}</p>
+          {baselineDate && aiOverlay.baselineDate && <time datetime={aiOverlay.baselineDate}>{baselineDate}</time>}
+          {aiOverlay.appVersion !== aiOverlay.baseRelease && <p>{t.currentBuild} · {aiOverlay.appVersion}</p>}
+          {aiOverlay.baseRelease === 'v0.7.2' && <><h3>{t.latestNotes}</h3><p>{t.notes}</p></>}
+        </section>
+      </div>
+
+      {planned.length > 0 && (
+        <section id="roadmap" class="overlay-section" aria-labelledby="roadmap-heading">
+          <div class="section-heading">
+            <p class="section-kicker">{t.planned}</p>
+            <h2 id="roadmap-heading">{t.roadmap}</h2>
+            <p>{t.roadmapIntro}</p>
+          </div>
+          <ol class="overlay-roadmap">
+            {planned.map((feature) => (
+              <li lang={feature.language}>
+                {feature.target && <span>{feature.target}</span>}
+                <div><h3>{feature.name}</h3><p>{feature.summary}</p></div>
+              </li>
+            ))}
+          </ol>
+        </section>
+      )}
+    </div>
+  </div>
+</SiteLayout>

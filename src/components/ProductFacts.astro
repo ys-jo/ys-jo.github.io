@@ -12,5 +12,7 @@ const t = messages[locale];
 <ul class="product-facts">
   <li><Monitor size={14} aria-hidden="true" /> {product.platform}</li>
   <li><CodeXml size={14} aria-hidden="true" /> {product.distribution === 'free-open-source' ? t.openSource : t.openSourcePlan}</li>
-  <li><Package size={14} aria-hidden="true" /> {product.release?.version ?? t.releasePending}</li>
+  <li><Package size={14} aria-hidden="true" />
+    {product.release?.version ?? (product.documentedVersion ? `${t.documentedVersion} ${product.documentedVersion}` : t.releasePending)}
+  </li>
 </ul>
