@@ -1,0 +1,466 @@
+{
+  "name": "AI Overlay",
+  "appVersion": "v0.7.2",
+  "baseRelease": "v0.7.2",
+  "baselineDate": "2026-12-08",
+  "platform": "Windows 10/11",
+  "summaryKo": "Windows 바탕화면에서 AI 구독 한도를 확인하고, Quick Chat으로 연결한 CLI에 질문을 보내는 데스크톱 도구입니다.",
+  "features": [
+    {
+      "id": "usage_overlay",
+      "name": "사용량 오버레이",
+      "status": "implemented",
+      "summary": "Codex와 Gemini 자동 조회, Claude Code 실험 조회 및 ChatGPT 웹 수동 표시. 갱신·초기화 정보·경고·모니터 배치.",
+      "verification_baseline": "v0.7.2",
+      "assets": [
+        "screenshots/overlay-classic.png",
+        "screenshots/usage-history.png",
+        "demos/overlay-themes.gif"
+      ]
+    },
+    {
+      "id": "quick_chat",
+      "name": "Quick Chat",
+      "status": "implemented",
+      "summary": "Codex, Claude Code, Gemini 공식 CLI 채팅. 스트리밍, 중지, 재생성, 모델과 추론 수준 선택.",
+      "verification_baseline": "v0.7.2",
+      "assets": [
+        "screenshots/quick-chat-bubble-chat.png",
+        "demos/quick-chat-streaming.gif"
+      ]
+    },
+    {
+      "id": "model_catalog",
+      "name": "모델 관리",
+      "status": "implemented",
+      "summary": "CLI 목록·갱신, 직접 입력, 최근 사용·즐겨찾기, 알려진 조합의 추론 수준 검사.",
+      "verification_baseline": "v0.7.2",
+      "assets": [
+        "screenshots/chat-models.png"
+      ]
+    },
+    {
+      "id": "answer_view",
+      "name": "Markdown 답변과 확대 창",
+      "status": "implemented",
+      "summary": "표, 코드 블록 강조·복사, 가로 스크롤, 읽기 위치와 글자 크기 조절.",
+      "verification_baseline": "v0.7.2",
+      "assets": [
+        "screenshots/answer-markdown.png"
+      ]
+    },
+    {
+      "id": "attachments",
+      "name": "첨부",
+      "status": "implemented",
+      "summary": "코드·텍스트 파일, 텍스트가 들어 있는 PDF, 이미지 지원이 확인된 Codex 모델의 PNG·JPEG·클립보드 이미지.",
+      "verification_baseline": "v0.7.2",
+      "assets": [
+        "screenshots/chat-attachments.png",
+        "demos/quick-chat-attachments.gif"
+      ]
+    },
+    {
+      "id": "saved_conversations",
+      "name": "로컬 대화 기록",
+      "status": "implemented",
+      "summary": "선택형 저장·복원, 다중 세션, 제목 수정, 검색, 삭제, Markdown·TXT·JSON 내보내기.",
+      "verification_baseline": "v0.7.2",
+      "assets": [
+        "screenshots/chat-history.png"
+      ]
+    },
+    {
+      "id": "request_metrics",
+      "name": "로컬 요청 통계",
+      "status": "implemented",
+      "summary": "기본 OFF. 서비스·모델별 요청 결과와 응답 시간을 로컬 SQLite에 기록.",
+      "verification_baseline": "v0.7.2",
+      "assets": [
+        "screenshots/settings-chat.png"
+      ]
+    },
+    {
+      "id": "connection_center",
+      "name": "Connection Center",
+      "status": "implemented",
+      "summary": "CLI 설치와 계정 관리, 연동 테스트, 수동 터미널 안내, Codex 기기 코드 로그인.",
+      "verification_baseline": "v0.7.2",
+      "assets": [
+        "screenshots/connection-center.png",
+        "screenshots/connection-manual.png"
+      ]
+    },
+    {
+      "id": "appearance",
+      "name": "디자인과 설정",
+      "status": "implemented",
+      "summary": "Overlay 6종, Quick Chat 4종, 창 크기·투명도와 콘솔 색상 설정.",
+      "verification_baseline": "v0.7.2",
+      "assets": [
+        "screenshots/settings-design.png",
+        "screenshots/settings-chat.png"
+      ]
+    },
+    {
+      "id": "marketing_demo",
+      "name": "홍보용 데모",
+      "status": "implemented",
+      "summary": "가상 사용량, 모델, 답변과 계정 상태를 사용하는 --demo와 자동 캡처 도구.",
+      "verification_baseline": "post-v0.7.2",
+      "assets": [
+        "demos/quick-chat-streaming.gif"
+      ]
+    },
+    {
+      "id": "multi_ai_chat",
+      "name": "Multi AI Chat",
+      "status": "planned",
+      "summary": "여러 공급자에게 같은 질문을 동시에 보내고 응답을 비교합니다.",
+      "target": "v0.8"
+    },
+    {
+      "id": "global_quick_launcher",
+      "name": "Global Quick Launcher",
+      "status": "planned",
+      "summary": "Windows 전역 단축키에서 주요 기능을 엽니다.",
+      "target": "v0.8.1"
+    },
+    {
+      "id": "prompt_library",
+      "name": "Prompt Library와 Clipboard AI Assistant",
+      "status": "planned",
+      "summary": "템플릿과 클립보드 미리보기·전송을 지원합니다.",
+      "target": "v0.8.2"
+    },
+    {
+      "id": "usage_analytics",
+      "name": "AI Usage Analytics",
+      "status": "planned",
+      "summary": "한도 관측과 앱 내부 요청 통계를 각각 집계하고 로컬 데이터 관리 기능을 제공합니다.",
+      "target": "v0.9"
+    },
+    {
+      "id": "ai_hub",
+      "name": "AI Hub",
+      "status": "planned",
+      "summary": "주요 AI 기능의 진입점을 하나의 화면에 모읍니다.",
+      "target": "v0.9.1"
+    },
+    {
+      "id": "windows_distribution",
+      "name": "Windows 설치 및 배포",
+      "status": "planned",
+      "summary": "설치·제거, 업데이트 안내, 데이터 이전과 배포를 검증합니다.",
+      "target": "v1.0"
+    }
+  ],
+  "colors": {
+    "app_mark": {
+      "background": "#17202e",
+      "bars": [
+        "#40D9A4",
+        "#F0A384",
+        "#91B5FF"
+      ]
+    },
+    "service_colors": {
+      "Codex": "#40D9A4",
+      "Claude Code": "#F0A384",
+      "Gemini": "#91B5FF",
+      "ChatGPT 웹": "#D3DCE8"
+    },
+    "overlay": {
+      "Classic": {
+        "background": "rgb(15 21 32 / 0.9607843137254902)",
+        "outline": "#39465d",
+        "text": "#aebdd0",
+        "track": "#344053",
+        "radius_px": 12
+      },
+      "Glass": {
+        "background": "rgb(49 72 96 / 0.7647058823529411)",
+        "outline": "#8199ad",
+        "text": "#e1eaf4",
+        "track": "#40576c",
+        "radius_px": 18
+      },
+      "Compact Pills": {
+        "background": "rgb(12 18 29 / 0.9490196078431372)",
+        "outline": "#334359",
+        "text": "#aebed1",
+        "track": "#2d3b50",
+        "radius_px": 23
+      },
+      "Minimal Bar": {
+        "background": "rgb(12 20 32 / 0.9411764705882353)",
+        "outline": "#36475c",
+        "text": "#cbd5e1",
+        "track": "#344053",
+        "radius_px": 18
+      },
+      "Card Stack": {
+        "background": "rgb(12 18 29 / 0.9568627450980393)",
+        "outline": "#334359",
+        "text": "#aebed1",
+        "track": "#2c394b",
+        "radius_px": 19
+      },
+      "Terminal": {
+        "background": "#08130f",
+        "outline": "#335740",
+        "text": "#71b986",
+        "track": "#1b3124",
+        "radius_px": 7
+      }
+    },
+    "quick_chat": {
+      "Bubble Chat": {
+        "background": "#111a28",
+        "outline": "#35465d",
+        "text": "#edf3fa",
+        "muted": "#a9b9cc",
+        "user": "#304c66",
+        "assistant": "#202e40",
+        "accent": "#65dfba",
+        "radius_px": 18
+      },
+      "Glass Assistant": {
+        "background": "#182237",
+        "outline": "#586a88",
+        "text": "#f1f5ff",
+        "muted": "#b9c9df",
+        "user": "#334766",
+        "assistant": "#202f48",
+        "accent": "#b1dfff",
+        "radius_px": 22
+      },
+      "Developer Console": {
+        "background": "#08130f",
+        "outline": "#335740",
+        "text": "#8fe8a7",
+        "muted": "#71b986",
+        "user": "#16281e",
+        "assistant": "#0e1d16",
+        "accent": "#8fe8a7",
+        "radius_px": 9
+      },
+      "Minimal Light": {
+        "background": "#f8fafc",
+        "outline": "#cbd5e1",
+        "text": "#253449",
+        "muted": "#64748b",
+        "user": "#dce9fb",
+        "assistant": "#e8edf4",
+        "accent": "#246b61",
+        "radius_px": 16
+      }
+    }
+  },
+  "presets": {
+    "Phosphor": {
+      "background": "#08130f",
+      "foreground": "#8fe8a7"
+    },
+    "Amber": {
+      "background": "#19130b",
+      "foreground": "#ffd184"
+    },
+    "Ice Blue": {
+      "background": "#0c1728",
+      "foreground": "#a8ddff"
+    },
+    "Monochrome": {
+      "background": "#14171c",
+      "foreground": "#e5eaf0"
+    },
+    "Lavender": {
+      "background": "#171325",
+      "foreground": "#d5c2ff"
+    },
+    "Paper": {
+      "background": "#f6f3ec",
+      "foreground": "#343b47"
+    }
+  },
+  "quotas": [
+    {
+      "service": "Codex",
+      "windows": [
+        {
+          "label": "5h",
+          "remaining": 78,
+          "resetsIn": 5400
+        },
+        {
+          "label": "7d",
+          "remaining": 62,
+          "resetsIn": 300000
+        }
+      ]
+    },
+    {
+      "service": "Claude Code",
+      "windows": [
+        {
+          "label": "5h",
+          "remaining": 24,
+          "resetsIn": 5400
+        },
+        {
+          "label": "7d",
+          "remaining": 53,
+          "resetsIn": 300000
+        }
+      ]
+    },
+    {
+      "service": "Gemini",
+      "windows": [
+        {
+          "label": "5h",
+          "remaining": 91,
+          "resetsIn": 5400
+        },
+        {
+          "label": "7d",
+          "remaining": 85,
+          "resetsIn": 300000
+        }
+      ]
+    },
+    {
+      "service": "ChatGPT 웹",
+      "windows": [
+        {
+          "label": "예시",
+          "remaining": 65,
+          "resetsIn": 7200
+        }
+      ]
+    }
+  ],
+  "warningColor": "#FF8585",
+  "assets": {
+    "branding/app-mark.png": {
+      "width": 256,
+      "height": 256
+    },
+    "branding/control-chat.png": {
+      "width": 48,
+      "height": 48
+    },
+    "branding/control-settings.png": {
+      "width": 48,
+      "height": 48
+    },
+    "branding/wordmark-dark.png": {
+      "width": 656,
+      "height": 192
+    },
+    "demos/overlay-themes.gif": {
+      "width": 936,
+      "height": 511
+    },
+    "demos/quick-chat-attachments.gif": {
+      "width": 644,
+      "height": 844
+    },
+    "demos/quick-chat-streaming.gif": {
+      "width": 644,
+      "height": 844
+    },
+    "screenshots/answer-markdown.png": {
+      "width": 900,
+      "height": 720
+    },
+    "screenshots/chat-attachments.png": {
+      "width": 620,
+      "height": 820
+    },
+    "screenshots/chat-history.png": {
+      "width": 525,
+      "height": 400
+    },
+    "screenshots/chat-models.png": {
+      "width": 620,
+      "height": 820
+    },
+    "screenshots/connection-center.png": {
+      "width": 850,
+      "height": 740
+    },
+    "screenshots/connection-manual.png": {
+      "width": 550,
+      "height": 300
+    },
+    "screenshots/overlay-card-stack.png": {
+      "width": 302,
+      "height": 487
+    },
+    "screenshots/overlay-classic.png": {
+      "width": 692,
+      "height": 158
+    },
+    "screenshots/overlay-compact-pills.png": {
+      "width": 674,
+      "height": 191
+    },
+    "screenshots/overlay-glass.png": {
+      "width": 692,
+      "height": 158
+    },
+    "screenshots/overlay-minimal-bar.png": {
+      "width": 912,
+      "height": 87
+    },
+    "screenshots/overlay-terminal.png": {
+      "width": 692,
+      "height": 154
+    },
+    "screenshots/quick-chat-bubble-chat.png": {
+      "width": 620,
+      "height": 820
+    },
+    "screenshots/quick-chat-developer-console.png": {
+      "width": 620,
+      "height": 820
+    },
+    "screenshots/quick-chat-glass-assistant.png": {
+      "width": 620,
+      "height": 820
+    },
+    "screenshots/quick-chat-minimal-light.png": {
+      "width": 620,
+      "height": 820
+    },
+    "screenshots/settings-advanced.png": {
+      "width": 820,
+      "height": 760
+    },
+    "screenshots/settings-alerts.png": {
+      "width": 820,
+      "height": 760
+    },
+    "screenshots/settings-chat.png": {
+      "width": 820,
+      "height": 760
+    },
+    "screenshots/settings-design.png": {
+      "width": 820,
+      "height": 760
+    },
+    "screenshots/settings-display.png": {
+      "width": 820,
+      "height": 760
+    },
+    "screenshots/settings-services.png": {
+      "width": 820,
+      "height": 760
+    },
+    "screenshots/usage-history.png": {
+      "width": 560,
+      "height": 350
+    }
+  }
+}

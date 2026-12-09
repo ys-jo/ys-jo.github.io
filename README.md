@@ -30,5 +30,6 @@ npm run preview
 | 언어 정보, UI 문구 | `src/i18n/` |
 | 디자인 토큰, 반응형 레이아웃 | `src/styles/global.css` |
 | GitHub 연동과 배포까지의 로드맵 및 검증 기록 | [개발 계획](docs/development-plan.md) |
+| AI Overlay 설명, 검증 기준 버전, 기능, 화면 캡처 동기화 | [AI Overlay 연동](docs/ai-overlay-sync.md) |
 
 제품을 추가하려면 제품 데이터에 고유한 `slug`, 로고, 언어별 설명을 추가합니다. 홈페이지 카드와 소개 경로는 같은 데이터에서 생성됩니다. 공개 스크린샷은 `image`에 등록하고 확인된 공개 버전과 다운로드는 `release`에 등록합니다. 공식 링크를 확인하기 전에는 해당 설정을 `null`로 둡니다.
